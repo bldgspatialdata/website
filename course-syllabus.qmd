@@ -4,6 +4,10 @@ date-modified: last-modified
 format:
   typst:
     mainfont: Atkinson Hyperlegible
+    logo:
+      path: images/logo.png
+      width: 0.5in        # Adjust size (e.g., 1.2in, 4cm, or 25%)
+      location: left-bottom  # Places the logo in the top margin above the title block
   html: default
 bibliography: weeks/files/readings.bib
 csl: weeks/files/chicago-syllabus.csl
@@ -41,7 +45,8 @@ By the end of the semester, you will be able to:
 -   read and write spatial data from a wide range of file formats and web services
 -   tidy, transform, and visualize data to understand the spatial and non-spatial attributes
 -   measure the spatial attributes or relationships between features and transform feature geometry
--   use Quarto to create presentations and reproducible reports
+-   use dynamic spatial presentation frameworks to report results
+<!-- -   use Quarto to create presentations and reproducible reports -->
 
 ## Communication
 
@@ -51,7 +56,7 @@ This class uses a dedicated Discord channel to share announcements and make it e
 
 Accommodations for students with disabilities are provided for all students with a qualified disability under the Americans with Disabilities Act (ADA & ADAAA) and Section 504 of the Rehabilitation Act who request and are eligible for accommodations. The [Office of Student Disability Services](https://sds.umbc.edu/) (SDS) coordinates accommodations to create equal access for students when barriers to participation exist in University courses, programs, or activities.
 
-If you will be using SDS approved accommodations in this class, please let me know so we can make those accommodations. Students should contact the SDS at disAbility\@umbc.edu or (410) 455-2459 to request or update accommodations as needed.
+If you will be using SDS approved accommodations in this class, please let the instructor know so accommodations can be made. Students should contact the SDS at disAbility\@umbc.edu or (410) 455-2459 to request or update accommodations as needed.
 
 ::: {.callout-tip icon="false"}
 ### Software Accessibility

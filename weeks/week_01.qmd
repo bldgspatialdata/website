@@ -1,6 +1,6 @@
 ---
 title: "Week 1"
 order: 1
-date: 2025-01-28
-subtitle: "❄️ Campus Closed ❄️"
+date: 2026-01-26
+subtitle: "Syllabus Week"
 ---

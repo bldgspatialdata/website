@@ -121,6 +121,6 @@ format:
     highlight-style: a11y
     df-print: tibble
     # embed-resources: true
-    author-meta: "Eli Pousson"
+    author-meta: "Eli Pousson and Harrison DeFord"
     callout-appearance: simple
     abstract-title: "Summary"
