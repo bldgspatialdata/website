@@ -1,6 +1,58 @@
 ---
 title: "Week 1"
 order: 1
-date: 2026-01-26
+date: 2027-01-26
 subtitle: "Syllabus Week"
+from: markdown+emoji
 ---
+
+## Overview
+
+Welcome to Building Spatial Datasets!
+
+The first class session will cover housekeeping (the syllabus and schedule), AI usage, and installation of and introduction to Git, R, and RStudio/Positron. 
+
+### Key Objectives
+
+-   Provide an overview of the scope and schedule of the course
+-   Discuss AI usage in the course
+-   Configure RStudio/Positron and create an R project
+-   Configure Git and create a GitHub account
+
+### Key Skills
+
+-   Creating self-contained projects with RStudio/Positron
+-   Creating or cloning a Git repository for use with an R project
+-   Installing packages with `install.packages()`
+-   Loading packages with `library()`
+-   Using the `?` operator to look up function documentation
+-   Creating and editing Quarto documents with RStudio
+
+## Prepare
+
+::: {.callout-tip appearance="minimal" icon="true" collapse="true"}
+
+### Getting ready for the first class
+
+- [ ] Install [R and RStudio](https://posit.co/download/rstudio-desktop/) on your computer. If you already have R installed, please check to make sure your installation is up to date. For more details, check out [the Prerequisites section from R for Data Science](https://r4ds.hadley.nz/intro#prerequisites) (one of a few books we'll use in our class).
+
+    :information_source: If you are more familiar with VS Code, you can install [Positron](https://positron.posit.co/) alongside RStudio.
+
+- [ ] [Sign up for a GitHub user account](https://github.com/signup). [GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git) is one of the most popular platforms for collaborative coding and makes using Git for version control easier. People use GitHub for everything from writing R packages to textbooks, and it is a core part of reproducible analysis.
+
+- [ ] Install Git on your computer.  There are a few easy options:
+
+    -   [Install the GitHub Desktop application](https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop), which includes Git as part of its install
+
+    -   Use [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/) on Windows by opening Powershell and running ` winget install --id Git.Git -e --source winget`
+
+    -   Alternatively, [Happy Git and GitHub for the useR](https://happygitwithr.com/install-git) details a few different ways to [download and install](https://git-scm.com/install/) Git on Windows, OSX, or Linux.
+
+<!-- TODO: decide on communication channels - [ ] [Join our course Discord](https://discord.gg/k7JkwD6R). I use Discord to share class announcements and encourage students to use the Discord to share links and questions throughout the semester. -->
+
+- [ ] [Complete the student survey](https://forms.gle/YyfdirnKYo3RMG7Z7). **This is how you share your GitHub username.** I'd also love to know more about what experiences you're bringing to the class and what you hope to learn.
+
+- [ ] If you haven't done any programming before, I recommend taking some time to review [The Very Basics](https://rstudio-education.github.io/hopr/basics.html) and [Packages and Help Pages](https://rstudio-education.github.io/hopr/packages.html) (section 2 and 3 from [Hands-On Programming with R](https://rstudio-education.github.io/hopr/)).
+:::
+
+{{< include _readings_intro.qmd >}}

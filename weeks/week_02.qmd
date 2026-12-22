@@ -16,9 +16,11 @@ exercise:
 
 ## Overview
 
+<!-- 
+TODO: write new overview for wk2 due to previous snow day and new course schedule
 Welcome to Building Spatial Datasets!
 
-Our first session starts with a general introduction to the course and a hands-on introduction to using R for working with spatial data.
+Our first session starts with a general introduction to the course and a hands-on introduction to using R for working with spatial data. -->
 
 ### Key Objectives
 

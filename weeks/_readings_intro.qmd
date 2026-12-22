@@ -1,19 +1,19 @@
 ### Required readings
 
--   [Ch. 1 Introduction](https://r.geocompx.org/intro) in @lovelaceGeocomputation2025
--   [Ch. 2 Geographic data in R](https://r.geocompx.org/spatial-class) in @lovelaceGeocomputation2025
-<!-- -   [Ch. 3 Workflow: basics](https://r4ds.hadley.nz/workflow-basics) in @wickhamDataScienceImport2023 -->
--   @brunsdonOpeningPracticeSupporting2021
-<!-- -   @wilsonGoodEnoughPractices2017 -->
+- @bryan2017
+- [Ch. 1 Introduction](https://r.geocompx.org/intro) in @lovelaceGeocomputation2025
+- [Ch. 2 Geographic data in R](https://r.geocompx.org/spatial-class) in @lovelaceGeocomputation2025
+
+<!--# - @brunsdonOpeningPracticeSupporting2021 move to wk2? -->
 
 ### Optional resources
 
 Additional readings on working with spatial data in R:
 
--   [Introduction to Geospatial Concepts](https://datacarpentry.org/organization-geospatial/index.html) (Data Carpentry)
--   [Introduction to R for Geospatial Data](https://datacarpentry.org/r-intro-geospatial/) (Data Carpentry)
--   [Ch. 3 Geometries](https://r-spatial.org/book/03-Geometries.html) in @pebesmaSpatialDataScience2023
+- [Introduction to Geospatial Concepts](https://datacarpentry.org/organization-geospatial/index.html) (Data Carpentry)
+- [Introduction to R for Geospatial Data](https://datacarpentry.org/r-intro-geospatial/) (Data Carpentry)
+- [Ch. 3 Geometries](https://r-spatial.org/book/03-Geometries.html) in @pebesmaSpatialDataScience2023
 
 Additional readings on reproducible practices:
 
--   @bryanHowNameFiles2015 (or the more recent recorded talk [How to name files talk](https://www.youtube.com/watch?v=ES1LTlnpLMk) for NormConf 2022)
+- @bryanHowNameFiles2015 (or the more recent recorded talk [How to name files talk](https://www.youtube.com/watch?v=ES1LTlnpLMk) for NormConf 2022)

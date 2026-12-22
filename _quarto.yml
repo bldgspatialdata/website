@@ -124,3 +124,4 @@ format:
     author-meta: "Eli Pousson and Harrison DeFord"
     callout-appearance: simple
     abstract-title: "Summary"
+    from: markdown+emoji
