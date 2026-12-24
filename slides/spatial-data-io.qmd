@@ -239,7 +239,7 @@ drivers
 
 ## Read data from a URL using `{sf}`
 
-`read_sf()` works well with a direct link to a spatial data file.
+`read_sf()` works well with a direct link to a spatial data file. (`st_read()` does the same thing but prints a summary and returns a data frame instead of a tibble.)
 
 Read a GeoJSON file:
 
@@ -294,6 +294,7 @@ read_sf(
 A multifile format like a shapefile does *not* work as a URL:
 
 ```{r}
+#| error: true
 # Shapefile (shp)
 read_sf("https://github.com/r-spatial/sf/raw/main/inst/shape/nc.shp")
 ```
@@ -314,6 +315,23 @@ read_sf(
   wkt_filter = wkt_filter
 )
 ```
+
+## Write data using `{sf}`
+
+`write_sf()` picks the file format from the file extension:
+
+```{r}
+#| eval: false
+write_sf(nc, "nc.gpkg")
+
+write_sf(nc, "nc.geojson", delete_dsn = TRUE)
+```
+
+Be careful with existing files! `write_sf()` replaces a GeoPackage layer without asking but *adds* rows to a GeoJSON file. Set `delete_dsn = TRUE` to replace the whole file.
+
+::: notes
+`st_write()` is more cautious: it stops with an error if the layer already exists.
+:::
 
 ## Working with web services
 
@@ -337,6 +355,7 @@ Using a web service often requires:
 An ArcGIS FeatureServer URL does *not* work:
 
 ```{r}
+#| error: true
 read_sf(
   "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MDOT_SHA_County_Boundaries/FeatureServer/0"
 )
@@ -417,8 +436,8 @@ walk_5min
 ```{r}
 library(leaflet)
 
-leaflet(walk_5min) %>%
-  addMapboxTiles(style_id = "streets-v11", username = "mapbox") %>%
+leaflet(walk_5min) |>
+  addMapboxTiles(style_id = "streets-v11", username = "mapbox") |>
   addPolygons()
 ```
 
