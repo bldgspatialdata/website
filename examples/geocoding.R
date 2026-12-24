@@ -6,10 +6,10 @@ library(arcgisgeocode)
 
 # create a dataframe with addresses
 some_addresses <- tibble::tribble(
-  ~name,                  ~addr,
-  "White House",          "1600 Pennsylvania Ave NW, Washington, DC",
-  "Transamerica Pyramid", "600 Montgomery St, San Francisco, CA 94111",
-  "Willis Tower",         "233 S Wacker Dr, Chicago, IL 60606"
+  ~name                  , ~addr                                        ,
+  "White House"          , "1600 Pennsylvania Ave NW, Washington, DC"   ,
+  "Transamerica Pyramid" , "600 Montgomery St, San Francisco, CA 94111" ,
+  "Willis Tower"         , "233 S Wacker Dr, Chicago, IL 60606"
 )
 
 # geocode the addresses
@@ -28,10 +28,20 @@ fav_restaurants <- googlesheets4::read_sheet(
 )
 
 fav_restaurants_geocoded <- fav_restaurants |>
-  geocode(`Address or Neighborhood`, method = "osm", lat = latitude, long = longitude)
+  geocode(
+    `Address or Neighborhood`,
+    method = "osm",
+    lat = latitude,
+    long = longitude
+  )
 
 fav_restaurants_geocoded_census <- fav_restaurants |>
-  geocode(`Address or Neighborhood`, method = "census", lat = latitude, long = longitude)
+  geocode(
+    `Address or Neighborhood`,
+    method = "census",
+    lat = latitude,
+    long = longitude
+  )
 
 fav_restaurants_geocoded |>
   dplyr::filter(
@@ -54,13 +64,13 @@ fav_restaurants_geocoded_census |>
   ) |>
   mapview::mapview()
 
-egis_geocoder_url <- "https://egis.baltimorecity.gov/egis/rest/services/Locator/EGISCompositeLocator/GeocodeServer"
+egis_geocoder_url <- "https://baltegis.baltimorecity.gov/mapping/rest/services/Locator/EGISCompositeLocator/GeocodeServer"
 
 egis_geocoder <- geocode_server(
   url = egis_geocoder_url
 )
 
-fav_resturants_egis_geocoded <- geocode_addresses(
+fav_restaurants_egis_geocoded <- geocode_addresses(
   single_line = fav_restaurants$`Address or Neighborhood`,
   geocoder = egis_geocoder
 )
@@ -82,8 +92,7 @@ fav_restaurants_egis_ready <- fav_restaurants |>
     !is.na(city_address)
   )
 
-fav_resturants_egis_geocoded <- geocode_addresses(
+fav_restaurants_egis_geocoded <- geocode_addresses(
   single_line = fav_restaurants_egis_ready$city_address,
   geocoder = egis_geocoder
 )
-
