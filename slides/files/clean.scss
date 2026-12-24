@@ -222,6 +222,23 @@ $font-family-monospace: 'Fira Code', monospace  !default;
 }
 
 
+// Keep source credits readable but quieter than the slide text. The solid
+// background (behind the text only, so it doesn't hide the logo) stops long,
+// scrolling slides from showing through the footer.
+.reveal .footer {
+  p {
+    display: inline-block;
+    background-color: $tol-dark-white;
+    padding: 4px 12px;
+  }
+
+  a {
+    color: $tol-dark-grey;
+    font-weight: $regular;
+    text-decoration: underline;
+  }
+}
+
 // Move "hamburger" menu button to top right
 // /*--
 .reveal .slide-menu-button {
