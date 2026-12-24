@@ -92,7 +92,7 @@ sf
 ## Types of spatial operations
 
 - Spatial filtering and topological relations
-- Spatial joins and non-overlapping joins
+- Spatial joins and distance-based joins
 - Spatial aggregation
 
 ### Spatial filtering and topological relations
@@ -120,7 +120,11 @@ st_filter(
 
 ------------------------------------------------------------------------
 
-![](https://r.geocompx.org/figures/relations-1.png)
+![](https://r.geocompx.org/figures/relations-1.png){fig-alt="Grid of small diagrams showing pairs of shapes with the topological relations that apply to each pair, such as intersects, touches, and within."}
+
+::: footer
+Figure from [Geocomputation with R, Ch. 4](https://r.geocompx.org/spatial-operations#topological-relations) ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/))
+:::
 
 ### Spatial joins
 
@@ -128,17 +132,24 @@ st_filter(
 st_join(maryland, us_highways)
 ```
 
-### Non-overlapping joins
+### Distance-based joins
 
-`st_is_within_distance()` is an example of a non-overlapping join:
+Use `st_is_within_distance()` as the `join` predicate to join features that are near each other but may not overlap:
 
 ```{r}
-st_is_within_distance(us_highways, maryland, dist = units::set_units(100, "mi"))
+st_join(
+  us_highways,
+  maryland,
+  join = st_is_within_distance,
+  dist = units::set_units(100, "mi"),
+  # Drop highways without a match
+  left = FALSE
+)
 ```
 
-### Filtering with spatial joins
+### Filtering with spatial predicates
 
-You can use these joins for spatial filters using the base R syntax:
+You can also use a predicate for a spatial filter using the base R syntax:
 
 ```{r}
 is_hwy_within_dist <- st_is_within_distance(
@@ -150,7 +161,7 @@ is_hwy_within_dist <- st_is_within_distance(
 us_highways[is_hwy_within_dist, ]
 ```
 
-### Filtering with spatial joins
+### Filtering with spatial predicates
 
 Or using `filter()` if you use the name of the geomtery column (and convert the matrix output into a logical vector):
 
@@ -169,13 +180,13 @@ filter(
 ### Spatial aggregation
 
 ```{r}
-us_states_combine <- us_states |>
+us_divisions <- us_states |>
   group_by(DIVISION) |>
   summarise(
-    geometry = st_combine(geometry)
+    geometry = st_union(geometry)
   )
 
-plot(us_states_combine[, 1])
+plot(us_divisions[, 1])
 ```
 
 ## Types of geometric operations
@@ -190,7 +201,7 @@ plot(us_states_combine[, 1])
 ### Simplification
 
 ```{r}
-#| execure: false
+#| eval: false
 st_simplify(lower48, dTolerance = 100000)[, 1]
 ```
 

@@ -176,9 +176,17 @@ These file formats vary in:
 
 ![](https://r-spatial.org/images/gis2.png)
 
+::: footer
+Figure from [openEO: a GDAL for Earth Observation Analytics](https://r-spatial.org/2016/11/29/openeo.html) (r-spatial.org, 2016, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+:::
+
 ## Now, GDAL supports translation between *many* different formats
 
 ![](https://r-spatial.org/images/gis3.png)
+
+::: footer
+Figure from [openEO: a GDAL for Earth Observation Analytics](https://r-spatial.org/2016/11/29/openeo.html) (r-spatial.org, 2016, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+:::
 
 ::: notes
 GDAL is a translator library for raster and vector geospatial data formats.
@@ -193,6 +201,10 @@ The `dsn` or data source name for `sf::read_sf()` can include:
 - a folder
 - the name and access credentials of a database
 - a character string with the contents of a GeoJSON file
+
+::: footer
+Adapted from the [`st_read()` documentation](https://r-spatial.github.io/sf/reference/st_read.html) for `{sf}` (MIT)
+:::
 
 ## Read spatial data files with R
 

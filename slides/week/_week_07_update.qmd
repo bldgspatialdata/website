@@ -85,6 +85,10 @@ commas <- function(x) {
 commas(c("cat", "dog", "pigeon"))
 ```
 
+::: footer
+Code from [R for Data Science (2e), Ch. 25](https://r4ds.hadley.nz/functions) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
+
 ----
 
 #### Questions about finding and citing data

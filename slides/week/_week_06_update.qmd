@@ -90,6 +90,8 @@ anscombe %>%
 
 ::: notes
 ".value" indicates that the corresponding component of the column name defines the name of the output column containing the cell values, overriding values_to entirely.
+
+Code and description from the [`pivot_longer()` documentation](https://tidyr.tidyverse.org/reference/pivot_longer.html) for `{tidyr}` (MIT)
 :::
 
 ----
