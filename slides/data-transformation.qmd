@@ -7,7 +7,7 @@ execute:
   eval: false
 ---
 
-These slides are adapted from [Ch. 3 Data transformation](https://r4ds.hadley.nz/data-transform.html) in R for Data Science (2e).
+These slides follow the topics in [Ch. 3 Data transformation](https://r4ds.hadley.nz/data-transform) in R for Data Science (2e).
 
 # Overview
 
@@ -25,16 +25,24 @@ library(dplyr)
 
 ## Manipulate cases
 
-1.  `filter()`, which changes which rows are present without changing their order, and
-2.  `arrange()`, which changes the order of the rows without changing which are present.
-3.  `distinct()` which finds rows with unique values but unlike `arrange()` and `filter()` it can also optionally modify the columns.
+1.  `filter()` keeps the rows that match a condition
+2.  `arrange()` sorts the rows
+3.  `distinct()` drops duplicate rows (and can drop columns, too)
+
+::: footer
+Based on [R for Data Science (2e), Ch. 3](https://r4ds.hadley.nz/data-transform) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ## Manipulate variables
 
-1.  `mutate()` creates new columns that are derived from the existing columns,
-2.  `select()` changes which columns are present,
-3.  `rename()` changes the names of the columns, and
-4.  `relocate()` changes the positions of the columns.
+1.  `mutate()` adds or changes columns
+2.  `select()` keeps or drops columns
+3.  `rename()` gives columns new names
+4.  `relocate()` moves columns
+
+::: footer
+Based on [R for Data Science (2e), Ch. 3](https://r4ds.hadley.nz/data-transform) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ## Manipulate groups
 
@@ -58,7 +66,14 @@ The `%>%` pipe is part of the magrittr package which is loaded as part of the ti
 
 # `select()`
 
-Select (and optionally rename) variables in a data frame, using a concise mini-language that makes it easy to refer to variables based on their name (e.g. a:f selects all columns from a on the left to f on the right) or type (e.g. where(is.numeric) selects all numeric columns).
+`select()` keeps, drops, or renames variables. You can pick variables by:
+
+- name, e.g. `a:f` for every column from `a` to `f`
+- type, e.g. `where(is.numeric)` for every numeric column
+
+::: footer
+Based on the [`select()` documentation](https://dplyr.tidyverse.org/reference/select.html)
+:::
 
 ------------------------------------------------------------------------
 
@@ -110,6 +125,7 @@ select(storms, all_of("wind"))
 select doesn't work if you use the wrong variable names:
 
 ```{r}
+#| error: true
 select(storms, wnd)
 ```
 
@@ -237,7 +253,9 @@ filter_out(
 
 Your turn: Hurricane Lee has **hurricane-force winds** extending up to 115 miles from its center and **tropical storm-force winds** extending for some 240 miles.
 
-Can you use filter to find the name and year of a hurricane with observed wind speeds that are the same or greater?
+Can you use filter to find the name and year of a hurricane with wind fields that are the same size or larger?
+
+Hint: check `?storms`. The wind field columns are *diameters* measured in *nautical miles* (1 nautical mile is about 1.15 miles).
 
 ## Take a minute ⏰
 
@@ -247,21 +265,25 @@ Can you use filter to find the name and year of a hurricane with observed wind s
 
 ------------------------------------------------------------------------
 
-OK, here is an answer:
+OK, here is an answer (double each distance to get a diameter, then divide by 1.15 to get about 200 and 417 nautical miles):
 
 ```{r}
 filter(
   storms,
-  hurricane_force_diameter >= 115,
-  tropicalstorm_force_diameter >= 240
+  hurricane_force_diameter >= 200,
+  tropicalstorm_force_diameter >= 417
 )
 ```
 
 ## `mutate()`
 
-`mutate()` creates new columns that are functions of existing variables.
+`mutate()` adds new columns, usually calculated from existing ones.
 
-It can also modify (if the name is the same as an existing column) and delete columns (by setting their value to `NULL`).
+Reuse the name of an existing column to replace it. Set a column to `NULL` to delete it.
+
+::: footer
+Based on the [`mutate()` documentation](https://dplyr.tidyverse.org/reference/mutate.html)
+:::
 
 ------------------------------------------------------------------------
 
@@ -281,7 +303,9 @@ mutate(storms, ratio = pressure / wind, .before = everything())
 
 ------------------------------------------------------------------------
 
-Window functions (also known as vectorized functions) are a group of functions that you can use with `{dplyr}`.
+`mutate()` works with **vectorized functions**: functions that take a vector and return a vector of the same length.
+
+**Window functions** are vectorized functions where each result can depend on other values in the vector.
 
 For example, `lag()` returns the previous value for a variable (effectively assumes the variable the observations are arranged in a meaningful order):
 
@@ -320,7 +344,7 @@ mutate(
 
 `case_when()` is an especially useful vector function with varied applications.
 
-For example, we can use it to create new categorical variables based on continuous variables:
+For example, we can use it to create new categorical variables based on continuous variables (`wind` is measured in knots):
 
 ```{r}
 mutate(
@@ -328,16 +352,16 @@ mutate(
   beaufort_desc = case_when(
     wind < 1 ~ "Calm",
     wind < 4 ~ "Light Air",
-    wind < 8 ~ "Light Breeze",
-    wind < 13 ~ "Gentle Breeze",
-    wind < 19 ~ "Moderate Breeze",
-    wind < 25 ~ "Fresh Breze",
-    wind < 32 ~ "Strong Breeze",
-    wind < 39 ~ "Near Gale",
-    wind < 47 ~ "Gale",
-    wind < 55 ~ "Strong Gale",
-    wind < 64 ~ "Whole Gale",
-    wind < 75 ~ "Storm Force",
+    wind < 7 ~ "Light Breeze",
+    wind < 11 ~ "Gentle Breeze",
+    wind < 17 ~ "Moderate Breeze",
+    wind < 22 ~ "Fresh Breeze",
+    wind < 28 ~ "Strong Breeze",
+    wind < 34 ~ "Near Gale",
+    wind < 41 ~ "Gale",
+    wind < 48 ~ "Strong Gale",
+    wind < 56 ~ "Whole Gale",
+    wind < 64 ~ "Storm Force",
     .default = "Hurricane Force"
   )
 )
@@ -351,9 +375,13 @@ mutate(
 
 `summarise()` creates a new data frame with:
 
-- one row for each combination of grouping variables; if there are no grouping variables, the output will have a single row summarising all observations in the input.
+- one row for each group (or a single row if there are no groups)
 - one column for each grouping variable
-- one column for each of the summary statistics that you have specified.
+- one column for each summary you ask for
+
+::: footer
+Based on the [`summarise()` documentation](https://dplyr.tidyverse.org/reference/summarise.html)
+:::
 
 ------------------------------------------------------------------------
 
@@ -435,6 +463,7 @@ First convert storms into a `sf` object:
 
 ```{r}
 library(sf)
+library(ggplot2)
 options(tigris_use_cache = TRUE)
 
 storms_sf <- st_as_sf(storms, coords = c("long", "lat"), crs = 4326)
