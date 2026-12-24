@@ -35,8 +35,8 @@ image: images/r4ds_tidy-1.png
 
 See [Tidy data](https://tidyr.tidyverse.org/articles/tidy-data.html) vignette or the [Tidy data paper](https://vita.had.co.nz/papers/tidy-data.html) by Hadley Wickham (2014) for more details.
 
-::: notes
-from Tidy data vignette https://tidyr.tidyverse.org/articles/tidy-data.html
+::: footer
+Quoted from the [Tidy data](https://tidyr.tidyverse.org/articles/tidy-data.html) vignette for `{tidyr}` (MIT)
 :::
 
 ### How can we use the tidyverse for tidying?
@@ -74,7 +74,7 @@ Categories of `{tidyr}` functions:
 5.  Handling missing values
 
 ::: notes
-From https://tidyr.tidyverse.org/#getting-started
+Adapted from https://tidyr.tidyverse.org/#getting-started (MIT)
 
 "Pivoting" which converts between long and wide forms. tidyr 1.0.0 introduces pivot_longer() and pivot_wider(), replacing the older spread() and gather() functions. See vignette("pivot") for more details.
 
@@ -82,7 +82,7 @@ From https://tidyr.tidyverse.org/#getting-started
 
 Nesting converts grouped data to a form where each group becomes a single row containing a nested data frame, and unnesting does the opposite. See nest(), unnest(), and vignette("nest") for more details.
 
-Splitting and combining character columns. Use separate() and extract() to pull a single character column into multiple columns; use unite() to combine multiple columns into a single character column.
+Splitting and combining character columns. Use separate_wider_delim(), separate_wider_position(), or separate_wider_regex() to pull a single character column into multiple columns (these replace the older separate() and extract() functions); use unite() to combine multiple columns into a single character column.
 
 Make implicit missing values explicit with complete(); make explicit missing values implicit with drop_na(); replace missing values with next/previous value with fill(), or a known value with replace_na().
 :::
@@ -110,11 +110,44 @@ Make implicit missing values explicit with complete(); make explicit missing val
 ------------------------------------------------------------------------
 
 ```{r}
-#| eval: false
+library(tidyverse)
+
+city_pop <- tribble(
+  ~City,                      ~`2000`, ~`2010`, ~`2020`,
+  "Baltimore city, Maryland", 300000,  290000,  285000,
+  "Washington, DC",           300000,  315000,  330000,
+  "Richmond, Virginia",       200000,  202000,  210000
+)
+
 pivot_longer(
+  city_pop,
   cols = !any_of("City"),
   names_to = "Year",
+  # Column names are text so convert the years to numbers
+  names_transform = as.integer,
   values_to = "Value"
+)
+```
+
+------------------------------------------------------------------------
+
+Use `pivot_wider()` when several rows describe the same thing. The `us_rent_income` data from `{tidyr}` has two rows for each state:
+
+```{r}
+#| output-location: fragment
+us_rent_income
+```
+
+------------------------------------------------------------------------
+
+Take the new column names from `variable` and the values from `estimate` and `moe` (margin of error) to get one row for each state:
+
+```{r}
+#| output-location: fragment
+pivot_wider(
+  us_rent_income,
+  names_from = variable,
+  values_from = c(estimate, moe)
 )
 ```
 
@@ -127,6 +160,10 @@ pivot_longer(
 -   Variables are stored in both rows and columns
 -   Multiple types in one table
 -   One type in multiple tables
+
+::: footer
+Quoted from the [Tidy data](https://tidyr.tidyverse.org/articles/tidy-data.html) vignette for `{tidyr}` (MIT)
+:::
 
 ------------------------------------------------------------------------
 
@@ -148,12 +185,64 @@ pivot_longer(
 
 ...
 
+## Joining tables
+
+### What is a join?
+
+A **join** adds columns from one table to another by matching values in a **key**: a column (or set of columns) that identifies each row.
+
+- `left_join()` keeps every row from the first table and adds columns from the second
+- `anti_join()` keeps only the rows from the first table *without* a match in the second
+
+### Add columns with `left_join()`
+
+The key for both of these tables is `City`:
+
+```{r}
+#| output-location: fragment
+city_area <- tribble(
+  ~City,                      ~land_sq_mi,
+  "Baltimore city, Maryland", 81,
+  "Washington, DC",           61,
+  "Richmond, VA",             60
+)
+
+left_join(
+  city_pop,
+  city_area,
+  by = join_by(City)
+)
+```
+
+::: notes
+Ask students why Richmond has a missing value: the key is "Richmond, Virginia" in one table and "Richmond, VA" in the other.
+
+If the first table is a `sf` object, the result is also a `sf` object. This is how you add data from a spreadsheet to a map.
+:::
+
+### Check for missing matches with `anti_join()`
+
+Keys must match *exactly*. Use `anti_join()` to find the rows that don't:
+
+```{r}
+#| output-location: fragment
+anti_join(
+  city_pop,
+  city_area,
+  by = join_by(City)
+)
+```
+
 ## Data organization in spreadsheets
 
 ### What are the benefits of careful data organization in spreadsheets?
 
 -   reduce errors
 -   ease later analyses
+
+::: footer
+Quoted from Karl W. Broman and Kara H. Woo, [Data Organization in Spreadsheets](https://doi.org/10.1080/00031305.2017.1375989) (2018)
+:::
 
 ### What are the practical approaches for data organization in spreadsheets?
 
@@ -164,6 +253,10 @@ pivot_longer(
 5.  organize the data as a single rectangle (with subjects as rows and variables as columns, and with a single header row),
 6.  create a data dictionary,
 
+::: footer
+Quoted from Karl W. Broman and Kara H. Woo, [Data Organization in Spreadsheets](https://doi.org/10.1080/00031305.2017.1375989) (2018)
+:::
+
 ### What are the practical approaches for data organization in spreadsheets?
 
 7.  do not include calculations in the raw data files,
@@ -172,3 +265,7 @@ pivot_longer(
 10. make backups,
 11. use data validation to avoid data entry errors,
 12. and save the data in plain text files.
+
+::: footer
+Quoted from Karl W. Broman and Kara H. Woo, [Data Organization in Spreadsheets](https://doi.org/10.1080/00031305.2017.1375989) (2018)
+:::
