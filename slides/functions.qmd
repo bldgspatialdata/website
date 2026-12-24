@@ -21,16 +21,20 @@ Source: [How to create your own function in R](https://www.rforecology.com/post/
 ### Why functions?
 
 1.  Make your code easier to understand
-2.  Update code in one place, instead of many
+2.  Make changes once instead of everywhere you pasted the code
 3.  Reduce chance of making copy and paste mistakes
 4.  Reuse work from project-to-project
+
+::: footer
+Based on [R for Data Science (2e), Ch. 25](https://r4ds.hadley.nz/functions) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ### What is refactoring?
 
 Refactoring is the process of making code:
 
--   easier to understand
--   cheaper to modify
+- easier to understand
+- cheaper to modify
 
 ...without changing behavior.
 
@@ -40,27 +44,37 @@ Source: [Code Smells and Feels](https://github.com/jennybc/code-smells-and-feels
 
 ### Types of functions
 
-1.  **Vector functions** take one or more vectors as input and return a vector as output.
-2.  **Data frame functions** take a data frame as input and return a data frame as output.
-3.  **Plot functions** that take a data frame as input and return a plot as output.
+| Type           | Input               | Output       |
+|----------------|---------------------|--------------|
+| **Vector**     | One or more vectors | A vector     |
+| **Data frame** | A data frame        | A data frame |
+| **Plot**       | A data frame        | A plot       |
+
+::: footer
+Based on [R for Data Science (2e), Ch. 25](https://r4ds.hadley.nz/functions) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ### Writing a function
 
--   Look for repeated sections of code.
--   What parts are constant?
--   What parts vary?
+- Look for repeated sections of code.
+- What parts are constant?
+- What parts vary?
 
 ### Writing a function
 
-To turn code into a function you need three things:
+Every function has three parts:
 
-1.  A name.
-2.  The arguments.
-3.  The body.
+1.  A **name** that says what the function does
+2.  **Arguments** for the parts that vary
+3.  A **body** with the code that stays the same
+
+::: footer
+Based on [R for Data Science (2e), Ch. 25](https://r4ds.hadley.nz/functions) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ### Writing a function
 
-To turn code into a function you need three things:
+Here is how the three parts fit together:
 
 ```{r}
 name <- function(arguments) {
@@ -107,7 +121,7 @@ Use early returns to avoid `else` and "nested" logic.
 is_it_wednesday <- function(x) {
   wday <- wday(x, label = TRUE)
 
-  if (identical(wday, "Wed")) {
+  if (wday == "Wed") {
     return("Yes!")
   }
 
@@ -118,7 +132,7 @@ is_it_wednesday <- function(x) {
 is_it_wednesday <- function(x) {
   wday <- wday(x, label = TRUE)
 
-  if (identical(wday, "Wed")) {
+  if (wday == "Wed") {
     return("Yes!")
   } else {
     return("No...")
@@ -140,25 +154,31 @@ Source: [Functions](https://style.tidyverse.org/functions.html) from [The tidyve
 
 ### Types of vector functions
 
--   **"mutate" functions:** functions that work well inside of `mutate()` and `filter()` because they return an output of the same length as the input.
--   **summary functions:** functions that return a single value for use in `summarize()`.
+- **"mutate" functions:** return one value for each input value, so they work inside `mutate()` and `filter()`
+- **summary functions:** return one value for the whole input, so they work inside `summarize()`
+
+::: footer
+Based on [R for Data Science (2e), Ch. 25](https://r4ds.hadley.nz/functions) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ### Example of vector functions
 
 If a function is type-stable it satisfies two conditions:
 
--   You can predict the output type based only on the input types (not their values).
+- You can predict the output type based only on the input types (not their values).
 
--   If the function uses ..., the order of arguments in does not affect the output type.
+- If the function uses `...`, the order of arguments in `...` does not affect the output type.
 
 ::: footer
-Source: [Type-stability](https://design.tidyverse.org/out-type-stability.html) from [The tidyverse style guide](https://style.tidyverse.org/index.html).
+Adapted from [Type-stability](https://design.tidyverse.org/out-type-stability.html) in [Tidy design principles](https://design.tidyverse.org/) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))
 :::
 
+```{=html}
 <!--
 ### Refactoring
 
 -->
+```
 
 ### Designing a "tidy" function
 
@@ -170,7 +190,7 @@ Four guiding principles for the "tidyverse":
 4.  inclusive
 
 ::: footer
-From [Unifying principles](https://design.tidyverse.org/unifying.html) in [Tidy design principles](https://design.tidyverse.org/) (WIP)
+From [Unifying principles](https://design.tidyverse.org/unifying.html) in [Tidy design principles](https://design.tidyverse.org/) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))
 :::
 
 ::: notes
@@ -184,5 +204,3 @@ Notes excerpted from Tidy design principles:
 
 4.  It is inclusive, because the tidyverse is not just the collection of packages, but it is also the community of people who use them.
 :::
-
-# Pipelines
