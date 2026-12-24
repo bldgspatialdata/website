@@ -11,3 +11,5 @@ docs/
 *.base
 Untitled*.md
 **/*.quarto_ipynb
+*_files/
+*_cache/
