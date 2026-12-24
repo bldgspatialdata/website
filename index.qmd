@@ -1,17 +1,14 @@
-```{r}
-#| output: asis
-#| echo: false
-cat(
-  '---\ntitle: "{{< var course.number >}}: {{< var course.name >}} {{< var course.semester >}}"\n---'
-)
-```
+---
+title: "{{< var course.number >}}: {{< var course.name >}} {{< var course.semester >}}"
+listing:
+  id: schedule
+  contents: "weeks/week_*.qmd"
+  template: _includes/schedule.ejs.md
+  sort: order
+  date-format: "ddd, MMM D"
+---
 
 {{< include _summary.qmd >}}
 
-```{r}
-#| echo: false
-source(here::here("_common.R"))
-source(here::here("R", "gt_schedule.R"))
-
-gt_schedule(course_schedule_tbl)
-```
+::: {#schedule}
+:::
