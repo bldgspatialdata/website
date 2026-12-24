@@ -171,7 +171,7 @@ Simple feature objects are a data frame attached to a "sticky" geometry column (
 :::::
 
 ::: footer
-The geometry for a `sf` data frame is known as a simple feature collection (`sfc`) object. A `sfc` object is made up of `sfg` objects.
+The geometry column for a `sf` data frame is a simple feature column (`sfc`) object. A `sfc` object is made up of `sfg` objects.
 :::
 
 ### How are `sf` objects organized
@@ -372,6 +372,18 @@ Examples of tasks you might usually do [geoprocessing tools from ArcGIS Pro](htt
 -   Apply a 25 mile buffer using `st_buffer()` and `as_units()` from the `{units}` package
 -   Filter our original data on Maryland counties with `st_filter()`
 -   Now we can combine our earlier map with the transformed data
+:::
+
+### Using `{sf}` for spatial transformations
+
+Before measuring distances, transform the data to a projected CRS designed for the area, like the Maryland State Plane ([EPSG:26985](https://epsg.io/26985)):
+
+```{r}
+md <- st_transform(md, crs = 26985)
+```
+
+::: notes
+The file uses Web Mercator (EPSG:3857), which distorts distance. A "25 mile" buffer in Web Mercator only reaches about 19 miles in Maryland.
 :::
 
 ### Using `{sf}` for spatial transformations {auto-animate="true"}
