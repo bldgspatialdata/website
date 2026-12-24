@@ -13,7 +13,6 @@ baltcity_pop <- get_acs(
   geography = ____,
   variables = ____,
   summary_var = ____,
-  cache_table = TRUE,
   year = 2021,
   state = "MD",
   county = "Baltimore city",
@@ -37,7 +36,8 @@ baltcity_pop_dots <- as_dot_density(
 # Use tigris to get a basemap layer with the tract geometry
 baltcity_tracts <- tracts(
   state = ____,
-  county = ____
+  county = ____,
+  year = 2021
 )
 
 # Use geom_sf to make a map using the `baltimore_dots` data that is color-coded

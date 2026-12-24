@@ -15,7 +15,6 @@ baltcity_pop <- get_acs(
   geography = "tract",
   variables = c("B03002_003", "B03002_004", "B03002_012"),
   summary_var = "B03002_001",
-  cache_table = TRUE,
   year = 2021,
   state = "MD",
   county = "Baltimore city",
@@ -49,7 +48,8 @@ baltcity_pop_dots <- as_dot_density(
 
 baltcity_tracts <- tracts(
   state = "MD",
-  county = "Baltimore city"
+  county = "Baltimore city",
+  year = 2021
 )
 
 # Use geom_sf to make a map using the `baltimore_dots` data that is color-coded
