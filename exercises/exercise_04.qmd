@@ -4,11 +4,11 @@ order: 4
 date-modified: last-modified
 ---
 
-ℹ️ See [week {{< meta order >}}](../weeks/week_0{{< meta order >}}.qmd) for related slides and readings
+ℹ️ See [week 5](/weeks/week_05.qmd) for related slides and readings
 
 ## Overview
 
-This week's exercises are excerpted from [Ch. 3](https://r.geocompx.org/attr), [Ch. 4](https://r.geocompx.org/spatial-operations#exercises-2), and [Ch. 5](https://r.geocompx.org/geometry-operations#exercises-3) in Geocomputation with R. These exercises build on our last exercise using `{dplyr}` and include some of the same skills including:
+These exercises build on our last exercise using `{dplyr}` and include some of the same skills including:
 
 -   Filtering rows or observations
 -   Grouping and summarizing data by variable
@@ -20,6 +20,19 @@ New skills you will practice with this exercise include:
 -   Using spatial filters
 -   Using geometric operations on a simple feature geometry set
 -   Using geometric operations on pairs of simple feature geometries
+
+::: {.callout-note appearance="minimal"}
+**Credit:** Except where noted, the questions in this exercise are quoted or adapted from the exercises in Geocomputation with R by Robin Lovelace, Jakub Nowosad, and Jannes Muenchow ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)). Each section names the chapter.
+:::
+
+::: callout-tip
+## Some of these skills are coming up later
+
+A few questions use functions we haven't covered in class yet. Try them now or come back to them later:
+
+-   **Joins** (`left_join()` and `anti_join()`): see [Ch. 19 Joins](https://r4ds.hadley.nz/joins) in R for Data Science
+-   **Buffers, unions, and casting** (`st_buffer()`, `st_union()`, and `st_cast()`): see [Ch. 5 Geometry operations](https://r.geocompx.org/geometry-operations) in Geocomputation with R
+:::
 
 ## Setup
 
@@ -36,13 +49,15 @@ We are also going to use the `us_states` and `us_states_df` data from the `{spDa
 library(spData)
 ```
 
-Note that the `us_states` loaded for this exercise is different than the `us_states` we created during class with the `tigris::states()` function. For this exercise, the bonus exercises are mixed in with the other questions but you are welcome to skip them if you do not want go for the bonus part of the exercise.
+Note that the `us_states` loaded for this exercise is different than the `us_states` we created during class with the `tigris::states()` function. For this exercise, the bonus exercises are mixed in with the other questions but you are welcome to skip them if you do not want to go for the bonus part of the exercise.
 
 ## Exercises
 
 ### Filtering data
 
-Find all states that belong to the West region, have an area below 250,000 km2and in 2015 a population greater than 5,000,000 residents (**Hint:** you may need to use the function `units::set_units()` or `as.numeric()`).
+*Questions from [Ch. 3 Attribute data operations](https://r.geocompx.org/attr#exercises-1).*
+
+Find all states that belong to the West region, have an area below 250,000 km2 and in 2015 a population greater than 5,000,000 residents (**Hint:** you may need to use the function `units::set_units()` or `as.numeric()`).
 
 ```{r}
 us_states |>
@@ -58,6 +73,8 @@ us_states |>
 
 ### Joining and summarizing data
 
+*Questions from [Ch. 3 Attribute data operations](https://r.geocompx.org/attr#exercises-1).*
+
 What was the total population in 2015 in the `us_states` dataset? What was the minimum and maximum total population in 2015?
 
 ```{r}
@@ -71,7 +88,7 @@ Add variables from `us_states_df` to `us_states`, and create a new object called
 -   Which variable is the key in both datasets?
 -   What is the class of the new object?
 
-Tip: we are covering joins in more detail next week---check out [the R for Data Science chapter on Joins](https://r4ds.hadley.nz/joins) for more information.
+Tip: we are covering joins in more detail in [week 7](/weeks/week_07.qmd)---check out [the R for Data Science chapter on Joins](https://r4ds.hadley.nz/joins) for more information.
 
 ```{r}
 us_states_stats <- us_states |>
@@ -81,7 +98,7 @@ us_states_stats <- us_states |>
 `us_states_df` has two more rows than `us_states`. **How can you find them?** Hint: try to use the `dplyr::anti_join()` function.
 
 ```{r}
-____(us_states, us_states_df)
+____(us_states_df, us_states, by = ____)
 ```
 
 **How much has population density changed between 2010 and 2015 in each state?**
@@ -117,6 +134,8 @@ What was the minimum, average and maximum state's number of people living below 
 ```
 
 ### Spatial operations
+
+*Questions from [Ch. 4 Spatial data operations](https://r.geocompx.org/spatial-operations#exercises-2) and [Ch. 5 Geometry operations](https://r.geocompx.org/geometry-operations#exercises-3).*
 
 Section [4.2](https://r.geocompx.org/spatial-operations#spatial-vec) (in Geocomputation with R) established that Canterbury was the region of New Zealand containing most of the 100 highest points in the country. How many of these high points does the Canterbury region contain?
 
@@ -158,11 +177,15 @@ Generalizing the question to all regions: how many of New Zealand's 16 regions c
 Using [`st_buffer()`](https://r-spatial.github.io/sf/reference/geos_unary.html), how many points in `nz_height` are within 100 km of Canterbury?
 
 ```{r}
+canterbury_buffered <- st_buffer(____, dist = ____)
+
 nz_height |>
-  st_buffer(____, dist = ____)
+  ____
 ```
 
 ### Spatial predicates
+
+*Questions from [Ch. 4](https://r.geocompx.org/spatial-operations#exercises-2) and [Ch. 5](https://r.geocompx.org/geometry-operations#exercises-3), changed to use Maryland instead of Colorado.*
 
 Test your knowledge of spatial predicates by finding out and plotting how US states relate to each other and other spatial objects.
 
@@ -182,7 +205,7 @@ Create a new object representing all the states that geographically intersect wi
 states_intersecting_md <- ____
 ```
 
-Create another object representing all the objects that touch (have a shared boundary with) Maryland and plot the result (hint: remember you can use the argument `op = st_intersects` when subsetting with base R or `.predicate = st_intersects` when using `st_filter()`).
+Create another object representing all the objects that touch (have a shared boundary with) Maryland and plot the result (hint: remember you can set a different spatial predicate with the `op` argument when subsetting with base R or the `.predicate` argument when using `st_filter()`).
 
 ```{r}
 states_touching_md <- ____
