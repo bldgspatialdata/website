@@ -17,4 +17,4 @@ format:
 editor: visual
 execute:
   echo: true
-  error: true
+  error: false
