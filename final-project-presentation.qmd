@@ -10,7 +10,7 @@ date-modified: 2023-12-13
 :::{.callout-tip collapse=false appearance='default' icon=true}
 ## How to use this template
 
-This template is based on the [the GES 668 Final Project instructions](https://bldgspatialdata.github.io/website/final-project.html). You should *replace* the questions or other instructions in this template with your own writing about the project. Link to your project README or other files in your repository to provide more detailed information where appropriate.
+This template is based on the [the GES 668 Final Project instructions](/final-project.qmd). You should *replace* the questions or other instructions in this template with your own writing about the project. Link to your project README or other files in your repository to provide more detailed information where appropriate.
 :::
 
 ## Working with Reveal.js
