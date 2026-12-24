@@ -13,8 +13,6 @@ This site is using code or extensions from the following projects:
 - [Quarto clean
   theme](https://github.com/grantmcdermott/quarto-revealjs-clean) (for
   Reveal.js presentations)
-- [Quarto Font Awesome
-  extension](https://github.com/quarto-ext/fontawesome)
 
 ## Licenses
 
