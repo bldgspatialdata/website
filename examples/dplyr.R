@@ -12,6 +12,7 @@ storms |>
     !c(year, month, day)
   )
 
+# This keeps every column! Conditions separated by commas are combined with OR
 storms |>
   select(
     !year,
@@ -93,9 +94,12 @@ filter_out(
   name %in% c("Eloise", "Evelyn")
 )
 
+# Hurricane Lee had hurricane-force winds up to 115 miles from its center and
+# tropical storm-force winds up to 240 miles from its center. Double the distance
+# to get a diameter and divide by 1.15 to convert miles to nautical miles.
 filter(
   storms,
-  hurricane_force_diameter >= 115,
-  tropicalstorm_force_diameter >= 240
+  hurricane_force_diameter >= 200,
+  tropicalstorm_force_diameter >= 417
 ) |>
   distinct(name, year)
