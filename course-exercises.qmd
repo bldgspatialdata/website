@@ -13,7 +13,7 @@ number-sections: true
 -   You must have [installed R and RStudio](https://posit.co/download/rstudio-desktop/) to complete exercises and have Git installed.
 -   Soon after I get your username, you should expect an email asking you to accept an invitation to the "2026_Students" Team in the class [GitHub organization](https://github.com/bldgspatialdata).
 
-Don't forget to connect RStudio to GitHub before working on the class exercises! Review the [instructions on how to connect RStudio and GitHub](course-prep) for more information.
+Don't forget to connect RStudio to GitHub before working on the class exercises! Review the [instructions on how to connect RStudio and GitHub](course-prep.qmd) for more information.
 
 <!-- FIXME: GitHub Classroom shut down in August 2026. Update this heading and section for the replacement. -->
 
@@ -33,7 +33,7 @@ A repository is a collection of files where changes can be tracked and managed u
 
 ### Downloading (a.k.a "cloning") your exercise repository
 
--   Clone the repository to your computer using GitHub Desktop or using the GitHub website. Review the GitHub documentation on [cloning a repository with GitHub Desktop](https://docs.github.com/en/desktop/contributing-and-collaborating-using-github-desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop) or [the GitHub website](https://docs.github.com/en/desktop/contributing-and-collaborating-using-github-desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop) for more detailed instructions.
+-   Clone the repository to your computer using GitHub Desktop or using the GitHub website. Review the GitHub documentation on [cloning a repository with GitHub Desktop](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop) or [the GitHub website](https://docs.github.com/en/desktop/contributing-and-collaborating-using-github-desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop) for more detailed instructions.
 -   Find and open folder where you downloaded the local copy of the exercise repository. By default, this folder should have the same name as the repository itself.
 -   As long as you keep this folder on your computer, you should do not need to clone the repository again. If you delete your local files or switch computers, you need to repeat this step.
 
@@ -99,7 +99,7 @@ One easy way to commit changes is using GitHub Desktop. Review the GitHub docume
 
 ### Commit changes with RStudio
 
-The second way to commit changes is using the Git tab within RStudio. This is a convenient option since you don't need to leave RStudio to commit your changes. Remember you *must* [connect RStudio and GitHub](course-prep) then restart RStudio to see the Git tab in the application.
+The second way to commit changes is using the Git tab within RStudio. This is a convenient option since you don't need to leave RStudio to commit your changes. Remember you *must* [connect RStudio and GitHub](course-prep.qmd) then restart RStudio to see the Git tab in the application.
 
 Here is the step-by-step process (adapted from [Connect RStudio to Git and GitHub](https://happygitwithr.com/rstudio-git-github) in Happy Git and GitHub for the useR):
 

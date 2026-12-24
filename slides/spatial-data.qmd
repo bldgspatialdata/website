@@ -440,5 +440,5 @@ Visual checks remain an important part of a workflow even when using a non-graph
 
 ## Related resources
 
--   Week 1 [Required readings](/weeks/week_01.html#required-readings) and [Optional readings](/weeks/week_01.html#optional-readings)
+-   Week 1 [Required readings](/weeks/week_01.html#required-readings) and [Optional resources](/weeks/week_01.html#optional-resources)
 -   [Exercise 1](/exercises/exercise_01.html)

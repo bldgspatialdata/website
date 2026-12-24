@@ -95,11 +95,11 @@ Provides agreement on the meaning and semantics of the data.
 ![Excerpt from [Seeing Standards: A Visualization of the Metadata Universe](https://jennriley.com/seeing-standards-a-visualization-of-the-metadata-universe/) ([CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/)) (2010)](images/Excerpt_2010_Seeing-Standards_Jenn-Riley_BY-NC-SA.png){width="100%"}
 
 ::: footer
-*So many standards*. See [Jenn Riley's Metadata Map](http://jennriley.com/metadatamap/).
+*So many standards*. See [Jenn Riley's Metadata Map](https://jennriley.com/seeing-standards-a-visualization-of-the-metadata-universe/).
 :::
 
 ::: notes
--   <http://jennriley.com/metadatamap/>
+-   <https://jennriley.com/seeing-standards-a-visualization-of-the-metadata-universe/>
 
 -   Other sources
 
@@ -336,7 +336,7 @@ Practice using the `{labelled}` package to label variables with `labelled::set_v
 
 ::: columns
 ::: {.column width="60%"}
-Created in October 2015, the [International Open Data Charter](https://opendatacharter.net/principles/) developed six principles on how to publish data that can be freely used, reused, and redistributed by anyone, anytime, anywhere.
+Created in October 2015, the [International Open Data Charter](https://opendatacharter.org/principles/) developed six principles on how to publish data that can be freely used, reused, and redistributed by anyone, anytime, anywhere.
 :::
 
 ::: {.column width="40%"}
@@ -392,7 +392,7 @@ Image: https://www.nature.com/articles/s41597-021-00892-0/figures/1
 ::: columns
 ::: {.column width="60%"}
 
-[CARE](https://www.gida-global.org/care) Principles for Indigenous Data Governance (2019):
+[CARE](https://www.gida-global.org/careprinciples) Principles for Indigenous Data Governance (2019):
 
 -   Collective benefit,
 -   Authority to control,
