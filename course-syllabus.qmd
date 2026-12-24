@@ -54,9 +54,9 @@ This class uses a dedicated Discord channel to share announcements and make it e
 
 ## Accessibility
 
-Accommodations for students with disabilities are provided for all students with a qualified disability under the Americans with Disabilities Act (ADA & ADAAA) and Section 504 of the Rehabilitation Act who request and are eligible for accommodations. The [Office of Student Disability Services](https://sds.umbc.edu/) (SDS) coordinates accommodations to create equal access for students when barriers to participation exist in University courses, programs, or activities.
+Accommodations for students with disabilities are provided for all students with a qualified disability under the Americans with Disabilities Act (ADA & ADAAA) and Section 504 of the Rehabilitation Act who request and are eligible for accommodations. The [Office of Disability Access & Resources](https://disability.umbc.edu/) (DAAR) coordinates accommodations to create equal access for students when barriers to participation exist in University courses, programs, or activities.
 
-If you will be using SDS approved accommodations in this class, please let the instructor know so accommodations can be made. Students should contact the SDS at disAbility\@umbc.edu or (410) 455-2459 to request or update accommodations as needed.
+If you will be using DAAR approved accommodations in this class, please let the instructor know so accommodations can be made. Students should contact DAAR at disAbility\@umbc.edu or (410) 455-2459 to request or update accommodations as needed.
 
 ::: {.callout-tip icon="false"}
 ### Software Accessibility
@@ -210,12 +210,12 @@ UMBC's [Policy on Sexual Misconduct, Sexual Harassment and Gender Discrimination
 
 Pregnant students and students in the early months of parenting may be entitled to accommodations under Title IX through the Office of Equity and Civil Rights.
 
-In addition, students who are pregnant and have an impairment related to their pregnancy that qualifies as disability under the ADA may be entitled to accommodations through the [Student Disability Service Office](https://sds.umbc.edu/accommodations/registering-with-sds/).
+In addition, students who are pregnant and have an impairment related to their pregnancy that qualifies as disability under the ADA may be entitled to accommodations through the [Office of Disability Access & Resources](https://disability.umbc.edu/accommodations/registering-with-daar/).
 :::
 
 ### Religious Observances & Accommodations
 
-[UMBC Policy](https://provost.umbc.edu/wp-content/uploads/sites/46/2022/08/Religious-Observance-Academic-Policy-2022_2023.pdf) provides that students should not be penalized because of observances of their religious beliefs, and that students shall be given an opportunity, whenever feasible, to make up within a reasonable time any academic assignment that is missed due to individual participation in religious observances. It is the responsibility of the student to inform the instructor of any intended absences or requested modifications for religious observances in advance, and as early as possible.
+[UMBC Policy](https://ecr.umbc.edu/policies-and-procedures/faith-based-and-religious-accommodations/) provides that students should not be penalized because of observances of their religious beliefs, and that students shall be given an opportunity, whenever feasible, to make up within a reasonable time any academic assignment that is missed due to individual participation in religious observances. It is the responsibility of the student to inform the instructor of any intended absences or requested modifications for religious observances in advance, and as early as possible.
 
 For questions or guidance regarding religious observance accommodations, please contact the Office of Equity and Civil Rights (ECR) at [ecr\@umbc.edu](mailto:ecr@umbc.edu).
 
@@ -233,7 +233,7 @@ Any student who plagiarizes will be referred to the Department Chair and will be
 -   Piece together phrases, ideas, and sentences from a variety of sources to write an essay.
 -   Build on someone else's idea or phrase without giving the original author credit.
 
-Details about avoiding [plagiarism, examples, and disciplinary policies](http://aok.lib.umbc.edu/informationliteracy/plagiarism.php) should be reviewed to gain a clear understanding prior to working on an assignment or exam.
+Details about avoiding [plagiarism, examples, and disciplinary policies](https://academicconduct.umbc.edu/plagiarism/) should be reviewed to gain a clear understanding prior to working on an assignment or exam.
 
 ### Hate, Bias, Discrimination and Harassment
 
@@ -253,10 +253,9 @@ For the health of all in our community, please remember to **Stay Home if You Ar
 
 [Retriever Essentials](https://retrieveressentials.umbc.edu/) is a faculty, staff, and student-led partnership that promotes food access in the UMBC community. Retriever Essentials offers *free* groceries, toiletries, baby items, and meal swipes, and have opportunities to engage and volunteer:
 
--   Pick up items from our free store [The Essential Space](https://retrieveressentials.umbc.edu/campus-food-zones/the-food-pantry/) located in RAC 235 
--   Receive fresh food every Thursday 2:15-2:45pm \@ the Library (email or see IG for exact location)
--   Stop by one of our [Food Zones](https://retrieveressentials.umbc.edu/campus-food-zones/distribution-centers-2/) to pick up a pre-assembled bag of non-perishable food items and personal care products
--   Pick up snacks and food from our [Free Corner Stores](https://retrieveressentials.umbc.edu/mini-pantries/) at the Campus Police Station or Library Atrium
+-   Pick up items from our free store [The Essential Space](https://retrieveressentials.umbc.edu/food-and-grocery/physical-locations/) located in The Commons, room 1A10
+-   Receive fresh food every Thursday 2:00-2:45pm \@ the Apartment Community Center
+-   Pick up snacks and food from our [Free Corner Store](https://retrieveressentials.umbc.edu/food-and-grocery/physical-locations/) at the Campus Police Station
 -   Email us at [retrieveressentials\@umbc.edu](mailto:retrieveressentials@umbc.edu) if you need free meal swipes
 -   To donate food, see instructions [here](https://retrieveressentials.umbc.edu/services/donate-items/)!
 
