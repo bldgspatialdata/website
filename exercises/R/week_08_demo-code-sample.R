@@ -51,7 +51,7 @@ us_states |>
   ) |>
   mutate(
     # Extract the year from the new variable column
-    year = paste0(20, str_sub(variable, end = 2)),
+    year = paste0(20, str_sub(variable, start = -2)),
     # Coerce the character year into an integer
     year = as.integer(year)
   )
@@ -83,7 +83,7 @@ us_states |>
     names_to = c("variable", "year"),
     # name_pattern take a regex pattern similar to `stringr::str_extract()`
     # Learn more about regex (regular expressions): https://r4ds.hadley.nz/regexps
-    names_pattern = "([a-z|_]+)([0-9]+)",
+    names_pattern = "([a-z_]+)_([0-9]+)",
     # name_transform can take a list of functions that are applied to each name
     names_transform = list(
       "variable" = \(x) {
@@ -104,11 +104,9 @@ pivot_us_states_longer <- function(data) {
     pivot_longer(
       cols = ends_with(c("10", "15")),
       names_to = c("variable", "year"),
-      names_pattern = "([a-z|_]+)([0-9]+)",
+      names_pattern = "([a-z_]+)_([0-9]+)",
+      # Keep the underscores in the variable names to make filtering easier
       names_transform = list(
-        "variable" = \(x) {
-          str_replace_all(x, "_", " ")
-        },
         "year" = \(x) {
           as.integer(paste0(20, x))
         }
@@ -185,7 +183,7 @@ us_states |>
   facet_wrap(~variable, scales = "free") +
   # Using `scales::label_number()` converts the y axis labels into a more
   # readable format
-  scale_y_continuous(label = scales::label_number())
+  scale_y_continuous(labels = scales::label_number())
 
 # First try it with the original wide format data
 us_states |>
@@ -200,7 +198,7 @@ us_states |>
     ),
     alpha = 0.75
   ) +
-  scale_y_continuous(label = scales::label_number())
+  scale_x_continuous(labels = scales::label_number())
 
 # Next try it with the long format data
 us_states |>
@@ -231,7 +229,8 @@ plot_us_states_variable <- function(
 ) {
   data |>
     pivot_us_states_longer() |>
-    filter(variable == demographic, year == year) |>
+    # .env$year is the function argument and year is the column
+    filter(variable == demographic, year == .env$year) |>
     ggplot() +
     geom_col(aes(value, reorder(NAME, value), fill = REGION), alpha = alpha)
 }

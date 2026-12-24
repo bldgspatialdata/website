@@ -4,7 +4,7 @@ order: 5
 date-modified: last-modified
 ---
 
-ℹ️ See [week {{< meta order >}}](/weeks/week_0{{< meta order >}}.qmd) for related slides and readings
+ℹ️ See [week 7](/weeks/week_07.qmd) for related slides and readings
 
 ## Overview
 
@@ -13,6 +13,10 @@ This week's exercises are excerpted from [Ch. 25 Functions](https://r4ds.hadley.
 -   Mutate (or vector) functions
 -   Data frame functions
 -   Plotting functions
+
+::: {.callout-note appearance="minimal"}
+**Credit:** The questions in the first two sections are quoted, with minor changes, from [Ch. 25 Functions](https://r4ds.hadley.nz/functions) in R for Data Science (2e) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/)). The plotting section is adapted from the same chapter.
+:::
 
 ## Mutate (or vector) functions
 
@@ -82,7 +86,7 @@ flights |> standardize_time(sched_dep_time)
 ```
 
 ::: callout-tip
-Question 4 and 5 may require an understanding of [tidy evaluation](https://r4ds.hadley.nz/functions#indirection-and-tidy-evaluation) using the "embracing" syntax. Go back and review our reading if you are not sure how this works!
+Question 4 and 5 may require an understanding of [tidy evaluation](https://r4ds.hadley.nz/functions#indirection-and-tidy-evaluation) using the "embracing" syntax. Functions are an assigned reading for [week 9](/weeks/week_09.qmd), so read this section first if embracing is new to you!
 :::
 
 ## Plotting functions
@@ -91,13 +95,13 @@ Build up a rich plotting function by incrementally implementing each of the step
 
 1. Draw a map using an `sf` object.
 
-2. Map an variable from the data to a single aesthetic attribute, such as `fill`, `color`, or `size`.
+2. Map a variable from the data to a single aesthetic attribute, such as `fill`, `color`, or `size`.
 
 3. Add annotation to the map using `geom_sf_text()` or `geom_sf_label()`. You could add labels to the highest or lowest values or add labels based on a second variable.
 
 4. **Optional:** Apply a spatial or geometric transformation function, e.g. `sf::st_centroid()`, `sf::st_filter()`, or `sf::st_buffer()`, to part or all of the input data before plotting. Consider how spatial transformation can be part of the process of visualizing spatial data.
 
-5. Add a title and labels. Your function should allow a use to customize the labels as needed.
+5. Add a title and labels. Your function should allow a user to customize the labels as needed.
 
 Please give your function an appropriate name and provide one or more examples showing how your function works with different input data sources.
 

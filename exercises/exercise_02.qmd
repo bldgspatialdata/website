@@ -24,7 +24,7 @@ error: true
 
 ## Setup
 
-This exercises uses the `{ggplot2}` and `{dplyr}` packages (both from the [tidyverse family](https://www.tidyverse.org/) of packages) and the `{sf}` package:
+This exercise uses the `{ggplot2}` and `{dplyr}` packages (both from the [tidyverse family](https://www.tidyverse.org/) of packages) and the `{sf}` package:
 
 ```{r}
 library(ggplot2)
@@ -155,7 +155,7 @@ ggplot(data = nc, mapping = aes(____)) +
 
 ### Using scales and colors
 
-`{ggplot2}` uses naming conventions to organize the scale functions. This isn't the same for every function but they look something like: "scale\_<aesthetic><color scheme><type of data>". So, `scale_fill_viridis_d()` applies the Viridis color scale to a discrete variable mapped to the fill aesthetic.
+`{ggplot2}` uses naming conventions to organize the scale functions. This isn't the same for every function but they look something like: `scale_<aesthetic>_<color scheme>_<type of data>()`. So, `scale_fill_viridis_d()` applies the Viridis color scale to a discrete variable mapped to the fill aesthetic.
 
 Use the data to create a map and take a look at the colors set when you use `scale_fill_viridis_c()`:
 
@@ -235,7 +235,7 @@ Once again, make sure to commit and push all changed files so that your Git pane
 
 ### Map making with `{ggplot2}`
 
-By default, any map created with `geom_sf()` will show the graticulates on the map and axis labels with the coordinate values. You can also hide or change [graticules](https://en.wikipedia.org/wiki/Graticule_(cartography)) and axis title. Add data to this map and then hide these graticules by adding `theme_void()`:
+By default, any map created with `geom_sf()` will show the graticules on the map and axis labels with the coordinate values. You can also hide or change [graticules](https://en.wikipedia.org/wiki/Graticule_(cartography)) and axis title. Add data to this map and then hide these graticules by adding `theme_void()`:
 
 ```{r}
 ggplot(data = ____) +
@@ -276,12 +276,12 @@ ggplot(data = ____) +
   )
 ```
 
-If you have difficulty with this one, look back at [our week 2 slides](https://bldgspatialdata.github.io/website/slides/data-visualization.html#/8/6) for an example showing how to use `sf::st_bbox()` to get xmin, xmax, ymin, and ymax values for the xlim and ylim parameter.
+If you have difficulty with this one, look back at [our week 3 slides](https://bldgspatialdata.github.io/website/slides/data-visualization.html#/visualize-spatial-data) for an example showing how to use `sf::st_bbox()` to get xmin, xmax, ymin, and ymax values for the xlim and ylim parameter.
 
 There are some cases when you need to modify the geometry of your data as part of the process of making a map. The `st_simplify()` function is one way to do that. Try setting dTolerance to a low value, e.g. `dTolerance = 10`, and run the code block. Then try to run it again with `dTolerance = 100000`.
 
 ```{r}
-usa <- filter(countries, NAME == "United States of America")
+usa <- filter(countries, ADMIN == "United States of America")
 
 simple_usa <- st_simplify(x = usa, dTolerance = ____)
 
@@ -299,7 +299,7 @@ ggplot() +
 
 What happens when you increase the value of dTolerance? \_\_\_\_
 
-Now, let's try to same thing but smoothing features with `smoothr::smooth()` instead of simplifying with `sf::st_simplify()`. Start by setting smoothness to a small number, `smoothness = 0.5`, and then run again with higher and higher numbers:
+Now, let's try the same thing but smoothing features with `smoothr::smooth()` instead of simplifying with `sf::st_simplify()`. Start by setting smoothness to a small number, `smoothness = 0.5`, and then run again with higher and higher numbers:
 
 ```{r}
 smooth_usa <- smoothr::smooth(x = usa, method = "ksmooth", smoothness = ____)

@@ -4,6 +4,10 @@ order: 4
 date-modified: last-modified
 ---
 
+::: {.callout-note appearance="minimal"}
+**Credit:** Except where noted, the questions in this exercise are quoted or adapted from the exercises in Geocomputation with R by Robin Lovelace, Jakub Nowosad, and Jannes Muenchow ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)). Each section names the chapter.
+:::
+
 ## Setup
 
 This exercise uses the `sf` and `tidyverse` packages:
@@ -25,11 +29,14 @@ Note that the `us_states` loaded for this exercise is different than the `us_sta
 
 ### Filtering data
 
+*Questions from [Ch. 3 Attribute data operations](https://r.geocompx.org/attr#exercises-1).*
+
 Find all states that belong to the West region, have an area below 250,000 km2 and in 2015 a population greater than 5,000,000 residents (**Hint:** you may need to use the function `units::set_units()` or `as.numeric()`).
 
 ```{r}
 us_states |>
   filter(
+    REGION == "West",
     as.numeric(AREA) < 250000,
     total_pop_15 > 5000000
   )
@@ -40,13 +47,14 @@ Find all states that belong to the South region, had an area larger than 150,000
 ```{r}
 us_states |>
   filter(
-    REGION == "South" |
-      as.numeric(AREA) > 150000 |
-      total_pop_15 > 7000000
+    REGION == "South",
+    as.numeric(AREA) > 150000 | total_pop_15 > 7000000
   )
 ```
 
 ### Joining and summarizing data
+
+*Questions from [Ch. 3 Attribute data operations](https://r.geocompx.org/attr#exercises-1).*
 
 What was the total population in 2015 in the `us_states` dataset? What was the minimum and maximum total population in 2015?
 
@@ -66,7 +74,7 @@ Add variables from `us_states_df` to `us_states`, and create a new object called
 -   Which variable is the key in both datasets?
 -   What is the class of the new object?
 
-Tip: we are covering joins in more detail next week---check out [the R for Data Science chapter on Joins](https://r4ds.hadley.nz/joins) for more information.
+Tip: we are covering joins in more detail in [week 7](/weeks/week_07.qmd)---check out [the R for Data Science chapter on Joins](https://r4ds.hadley.nz/joins) for more information.
 
 ```{r}
 us_states_stats <- us_states |>
@@ -167,6 +175,8 @@ us_states_stats |>
 
 ### Spatial operations
 
+*Questions from [Ch. 4 Spatial data operations](https://r.geocompx.org/spatial-operations#exercises-2) and [Ch. 5 Geometry operations](https://r.geocompx.org/geometry-operations#exercises-3).*
+
 Section [4.2](https://r.geocompx.org/spatial-operations#spatial-vec) (in Geocomputation with R) established that Canterbury was the region of New Zealand containing most of the 100 highest points in the country. How many of these high points does the Canterbury region contain?
 
 ```{r}
@@ -239,6 +249,8 @@ nz_height |>
 ```
 
 ### Spatial predicates
+
+*Questions from [Ch. 4](https://r.geocompx.org/spatial-operations#exercises-2) and [Ch. 5](https://r.geocompx.org/geometry-operations#exercises-3), changed to use Maryland instead of Colorado.*
 
 Test your knowledge of spatial predicates by finding out and plotting how US states relate to each other and other spatial objects.
 

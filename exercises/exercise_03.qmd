@@ -13,6 +13,10 @@ chapter](https://r4ds.hadley.nz/data-transform) of R for Data Science.
 More typically, our exercises will always include spatial data but I
 wanted to use a more tried and tested exercise for this week's material.
 
+::: {.callout-note appearance="minimal"}
+**Credit:** The questions in this exercise are quoted, with minor changes, from the exercises in [Ch. 3 Data transformation](https://r4ds.hadley.nz/data-transform) in R for Data Science (2e) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/)).
+:::
+
 ## Setup
 
 If you don't already have the `{nycflights13}` package installed, go ahead and install it then restart before continuing with the exercise.

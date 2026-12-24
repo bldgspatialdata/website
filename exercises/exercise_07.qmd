@@ -59,6 +59,6 @@ When you are done writing the functions (and examples!), there are just two step
 
 Read in more data and try using your mapping or plotting function with a *different dataset*.
 
-Does the function still work they way you expect? Why or why not?
+Does the function still work the way you expect? Why or why not?
 
 Write a few sentences explaining what happens and, if the functions do not work, try writing a new version that works with both your original data and the new version.

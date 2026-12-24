@@ -1,5 +1,5 @@
 ---
-title: "Exercise 03"
+title: "Exercise 03 (Solutions)"
 order: 3
 status: available
 date-modified: last-modified
@@ -12,6 +12,10 @@ This week's exercise comes directly from [the data transformation
 chapter](https://r4ds.hadley.nz/data-transform) of R for Data Science.
 More typically, our exercises will always include spatial data but I
 wanted to use a more tried and tested exercise for this week's material.
+
+::: {.callout-note appearance="minimal"}
+**Credit:** The questions in this exercise are quoted, with minor changes, from the exercises in [Ch. 3 Data transformation](https://r4ds.hadley.nz/data-transform) in R for Data Science (2e) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/)).
+:::
 
 ## Setup
 
@@ -76,8 +80,7 @@ flights |>
 
 ```{r}
 flights |>
-  # FIXME: but made up over 30 minutes in flight?
-  filter(dep_delay >= 60, (dep_delay - arr_delay) < 30)
+  filter(dep_delay >= 60, (dep_delay - arr_delay) > 30)
 ```
 
 Sort `flights` to find the flights with longest departure delays. Find
@@ -96,7 +99,7 @@ calculation inside of your function.)
 
 ```{r}
 flights |>
-  arrange(distance / air_time)
+  arrange(desc(distance / air_time))
 ```
 
 Answer the following questions including code blocks showing the code used in determining your answer.
@@ -118,7 +121,7 @@ flights |>
 ```
 
 
-Which traveled the least distance?  The flight that was scheduled to travel the least distance was a 17 mile flight from the Newark airport (EWR) to La Gaurdia (LGA) but that flight never departed the airport. The flight that actually traveled the least distance was from Newark to Philadelphia International—a distance of 80 miles.
+Which traveled the least distance?  The flight that was scheduled to travel the least distance was a 17 mile flight from the Newark airport (EWR) to LaGuardia (LGA) but that flight never departed the airport. The flight that actually traveled the least distance was from Newark to Philadelphia International—a distance of 80 miles.
 
 ```{r}
 flights |>
@@ -219,6 +222,19 @@ disentangle the effects of bad airports vs. bad carriers? Why/why not?
 (Hint: think about
 `flights |> group_by(carrier, dest) |> summarize(n())`)
 
+Frontier Airlines (F9) has the worst average arrival delay:
+
+```{r}
+flights |>
+  summarize(
+    arr_delay_avg = mean(arr_delay, na.rm = TRUE),
+    .by = carrier
+  ) |>
+  slice_max(arr_delay_avg, n = 1)
+```
+
+Comparing carriers that fly to the same destination helps to separate the effects of airports and carriers:
+
 ```{r}
 flights |>
   group_by(carrier, dest) |>
@@ -244,25 +260,21 @@ How do delays vary over the course of the day. Illustrate your answer
 with a plot.
 
 ```{r}
+# Average departure delays increase through the day until the evening
 flights |>
+  # Exclude cancelled flights
+  filter(!is.na(dep_delay)) |>
   summarise(
-    dep_delay = sum(dep_delay, na.rm = TRUE),
-    arr_delay = sum(arr_delay, na.rm = TRUE),
+    dep_delay_avg = mean(dep_delay),
     .by = hour
   ) |>
-  ggplot(aes(hour, dep_delay / 60)) +
-  geom_step() +
-  # geom_smooth() +
-  scale_y_log10(labels = scales::label_number())
-geom_violin(aes(hour, dep_delay, group = hour)) +
-  geom_boxplot(aes(hour, dep_delay, group = hour)) +
-  summarise(
-    arr_delay = sum(arr_delay, na.rm = TRUE),
-    dep_delay = sum(dep_delay, na.rm = TRUE),
-    .by = hour
-  ) |>
-    geom_area(aes(hour, dep_delay / 60), fill = "blue") +
-  geom_area(aes(hour, arr_delay / 60))
+  ggplot(aes(hour, dep_delay_avg)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    x = "Scheduled departure hour",
+    y = "Average departure delay (minutes)"
+  )
 ```
 
 What happens if you supply a negative `n` to [`slice_min()`](https://dplyr.tidyverse.org/reference/slice.html) and
@@ -275,10 +287,12 @@ slice_min(flights, order_by = sched_dep_time, n = -330000)
 Explain what [`count()`](https://dplyr.tidyverse.org/reference/count.html) does in
 terms of the dplyr verbs you just learned. What does the `sort` argument to [`count()`](https://dplyr.tidyverse.org/reference/count.html) do?
 
-```{r}
-count(flights, ____)
+`count()` is a shortcut for `group_by()` followed by `summarize(n = n())`. Setting `sort = TRUE` arranges the output from the largest to the smallest count.
 
-count(flights, ____, sort = ____)
+```{r}
+count(flights, dest)
+
+count(flights, dest, sort = TRUE)
 ```
 
 ::: callout-tip
