@@ -94,7 +94,7 @@ acs_vars_src <- load_variables(
 edu_birth_place_single_var <- get_acs(
   geography = "tract",
   state = state_name,
-  variable = "B06009_006",
+  variables = "B06009_006",
   summary_var = "B06009_001",
   year = year
 )
@@ -105,8 +105,6 @@ edu_birth_place_tbl <- get_acs(
   state = state_name,
   table = "B06009",
   year = year,
-  # Make sure to cache the results
-  cache_table = TRUE,
   # Optionally include geometry (returns an sf object)
   geometry = TRUE
 )
@@ -125,7 +123,6 @@ edu_birth_place_wide <- get_acs(
     "Graduate school_" = "B06009_006"
   ),
   year = year,
-  cache_table = TRUE,
   # output defaults to "tidy"
   output = "wide"
 )
@@ -191,7 +188,11 @@ grad_deg |>
   st_filter(tracts) |>
   ggplot() +
   geom_sf(aes(fill = perc_estimate)) +
-  geom_sf(data = counties[c(3, 5), ], fill = NA, linewidth = 0.3) +
+  geom_sf(
+    data = filter(counties, NAMELSAD %in% county_name),
+    fill = NA,
+    linewidth = 0.3
+  ) +
   scale_fill_continuous(
     name = "% w/ grad deg.",
     labels = scales::label_percent()
@@ -208,8 +209,7 @@ table_data <- get_acs(
   geography = "county",
   state = state_name,
   table = select_tables,
-  year = year,
-  cache_table = TRUE
+  year = year
 )
 
 # `map` allows iterating over a vector
@@ -233,8 +233,7 @@ acs_data_list <- map(
       geography = "county",
       state = state_name,
       table = x,
-      year = year,
-      cache_table = TRUE
+      year = year
     )
   }
 )
@@ -290,17 +289,23 @@ grad_deg |>
 library(arcgislayers)
 
 council_districts <- arc_read(
-  "https://bcgisdata.baltimorecountymd.gov/arcgis/rest/services/Political/Political/MapServer/31"
-)
+  "https://bcgisdata.baltimorecountymd.gov/arcgis/rest/services/Political/Political/MapServer/3"
+) |>
+  # Fix invalid geometry before interpolating
+  st_make_valid()
+
+# Interpolate the estimated count of adults with graduate degrees
+grad_deg_count <- grad_deg |>
+  select(estimate)
 
 blocks <- blocks |>
-  st_transform(crs = st_crs(grad_students))
+  st_transform(crs = st_crs(grad_deg_count))
 
-grad_student_council_district <- interpolate_pw(
-  from = grad_students,
+grad_deg_council_district <- interpolate_pw(
+  from = grad_deg_count,
   to = council_districts,
   extensive = TRUE,
   weights = blocks,
-  crs = 3857,
+  crs = 26985,
   weight_column = "POP20"
 )
