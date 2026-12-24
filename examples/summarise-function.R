@@ -1,5 +1,22 @@
 library(tidyverse)
 library(sf)
+library(spData)
+
+# Convert the wide us_states data into a long format
+# See exercises/R/week_08_demo-code-sample.R for an explanation
+pivot_us_states_longer <- function(data) {
+  data |>
+    pivot_longer(
+      cols = ends_with(c("10", "15")),
+      names_to = c("variable", "year"),
+      names_pattern = "([a-z_]+)_([0-9]+)",
+      names_transform = list(
+        "year" = \(x) {
+          as.integer(paste0(20, x))
+        }
+      )
+    )
+}
 
 # First, put the summarise code in a function
 summarise_minmax <- function(data) {

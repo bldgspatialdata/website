@@ -44,8 +44,8 @@ area_square_km_original <- function(x, ...) {
     dplyr::mutate(
       dplyr::across(
         dplyr::all_of(...),
-        # When you use the `~` tilde character notation for formulas the input
-        # is `.x` not `.`
+        # `.` works here but `.x` is easier to read when you use the `~` tilde
+        # notation for functions
         ~ . / 1000000
       )
     )

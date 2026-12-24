@@ -16,8 +16,9 @@ us_states <- states()
 
 maryland <- filter(us_states, NAME == "Maryland")
 
+# Negative buffers require a projected CRS
 maryland_smaller <- st_buffer(
-  maryland,
+  st_transform(maryland, crs = 26985),
   dist = units::set_units(-5000, "m")
 )
 
@@ -33,7 +34,9 @@ storms_observations <- storms_sf |>
   arrange(year, month, day, hour) |>
   group_by(year, name) |>
   summarise(
-    avg_wind = mean(wind)
+    avg_wind = mean(wind),
+    # Keep points in order (the default uses st_union() which reorders points)
+    do_union = FALSE
   )
 
 storms_tracks <- st_cast(

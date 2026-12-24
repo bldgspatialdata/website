@@ -70,7 +70,9 @@ feature_layer <- arc_open(url)
 
 spatial_data <- arc_select(feature_layer)
 
-# read.socrata
+# read.socrata ----
+# RSocrata is no longer on CRAN. Install it from GitHub:
+# pak::pak("Chicago/RSocrata")
 library(RSocrata)
 
 url <- "<url>"
@@ -91,7 +93,23 @@ data <- st_drop_geometry(spatial_data)
 
 data_with_coords <- cbind(data, sf::st_coordinates(spatial_data))
 
-write_xlsx(data_with_coords)
+write_xlsx(data_with_coords, "<file name>.xlsx")
+
+#' write_sf ----
+
+# The file extension sets the format, e.g. .gpkg, .geojson, or .shp
+# write_sf() replaces an existing GeoPackage layer without asking
+write_sf(spatial_data, "<file name>.gpkg")
+
+# Running write_sf() again adds duplicate rows to an existing GeoJSON file
+# Set delete_dsn = TRUE to replace the whole file
+write_sf(spatial_data, "<file name>.geojson", delete_dsn = TRUE)
+
+# st_write() stops with an error if the layer already exists
+st_write(spatial_data, "<file name>.gpkg")
+
+# Set delete_layer = TRUE to replace the existing layer
+st_write(spatial_data, "<file name>.gpkg", delete_layer = TRUE)
 
 #' Reading spatial data from URLs
 #'
@@ -103,7 +121,7 @@ library(tidyverse)
 
 drivers <- st_drivers()
 
-?st_read()
+?st_read
 
 california <- st_read(
   "https://github.com/ropensci/geojsonio/raw/main/inst/examples/california.geojson"

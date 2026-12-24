@@ -1,4 +1,5 @@
 library(dplyr)
+library(ggplot2)
 
 storms |>
   arrange(
@@ -26,9 +27,10 @@ storms |>
   distinct()
 
 # base R examples
+# This doesn't work because yr and date are not columns in storms
 storms[, c("year", "name", "yr", "date")]
 
-#
+# any_of() ignores the missing columns
 storms |>
   select(
     any_of(

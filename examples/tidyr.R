@@ -1,6 +1,8 @@
 library(tidyverse)
+library(sf)
 
 # Pivoting ----
+# See the tidyr pivoting vignette for more:
 # https://tidyr.tidyverse.org/articles/pivot.html
 
 students <- tribble(
@@ -60,7 +62,7 @@ classroom_long <- classroom |>
 # Moving data into a long format allows visualization w/ facet_wrap
 classroom_long |>
   ggplot() +
-  geom_point(aes(name, value, color = name)) +
+  geom_point(aes(name, score, color = name)) +
   facet_wrap(~assessment)
 
 classroom_long |>
@@ -107,11 +109,12 @@ spData::us_states_df |>
       str_detect(
         name,
         "poverty_level"
-      ) ~ "Median income"
+      ) ~ "Poverty level"
     )
   )
 
 # Rectangling ----
+# Adapted from the tidyr rectangling vignette (MIT license):
 # https://tidyr.tidyverse.org/articles/rectangle.html
 # pak::pak("repurrrsive")
 
@@ -140,10 +143,10 @@ repurrrsive::gmaps_cities |>
   unnest_longer(results) |>
   unnest_wider(results) |>
   unnest_wider(geometry) |>
-  unnest_wider(location) |>
+  unnest_wider(location)
 
-  # Final unnested data can be converted to an sf object and visualized
-  repurrrsive::gmaps_cities |>
+# Final unnested data can be converted to an sf object and visualized
+repurrrsive::gmaps_cities |>
   unnest_wider(json) |>
   unnest_longer(results) |>
   unnest_wider(results) |>
@@ -157,6 +160,7 @@ repurrrsive::gmaps_cities |>
   mapview::mapview()
 
 # Nested data ----
+# df2 example code from the tidyr nested data vignette (MIT license):
 # https://tidyr.tidyverse.org/articles/nest.html
 
 df2 <- tribble(
