@@ -2,7 +2,7 @@ library(sf)
 library(tidyverse)
 library(gt)
 
-nc = st_read(system.file("shape/nc.shp", package = "sf"))
+nc <- st_read(system.file("shape/nc.shp", package = "sf"))
 
 glimpse(nc)
 
@@ -46,8 +46,7 @@ diamonds |>
     fmt = ~ fmt_number(., use_seps = FALSE)
   )
 
-
-ggplot(data) +
-  aes(x = bill_length_mm, y = bill_depth_mm) +
+ggplot(penguins) +
+  aes(x = bill_len, y = bill_dep) +
   geom_point(colour = "#112446") +
   theme_minimal()
