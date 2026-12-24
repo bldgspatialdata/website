@@ -68,6 +68,7 @@ A container for:
 Some functions require a specific type of input:
 
 ```{r}
+#| error: true
 sum(1, 2, 3)
 
 sum("A", "B", "C")
