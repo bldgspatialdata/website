@@ -21,15 +21,15 @@ maryland <- filter(us_states, NAME == "Maryland")
 lower48 <- filter(
   us_states,
   !(NAME %in%
-      c(
-        "United States Virgin Islands",
-        "Commonwealth of the Northern Mariana Islands",
-        "Guam",
-        "Alaska",
-        "American Samoa",
-        "Puerto Rico",
-        "Hawaii"
-      ))
+    c(
+      "United States Virgin Islands",
+      "Commonwealth of the Northern Mariana Islands",
+      "Guam",
+      "Alaska",
+      "American Samoa",
+      "Puerto Rico",
+      "Hawaii"
+    ))
 )
 
 storms_sf |>
@@ -110,7 +110,7 @@ sfg <- st_point(c(-76.712838, 39.253383))
 
 sfg
 
-st_as_sfc(sfg)
+st_as_sfc(list(sfg))
 
 sfc <- st_as_sfc(list(sfg), crs = 4326)
 
@@ -138,6 +138,7 @@ st_filter(
   maryland
 )
 
+# This takes a couple of minutes to run
 us_highways_joined <- st_join(
   us_highways,
   us_states,
@@ -196,4 +197,3 @@ storms_buffered <- storms_sf |>
 
 storms_buffered |>
   mapview::mapview()
-
