@@ -161,8 +161,11 @@ ggplot(data = storms_sf) +
   )
 
 # bounding box is specific to the CRS set by coord_sf (defaults to inherited CRS)
-storms_bbox_lambert <- storms_sf |>
-  st_transform("EPSG:3035") |>
+# This is an equal-area projection centered on the North Atlantic
+atlantic_crs <- "+proj=laea +lat_0=35 +lon_0=-60"
+
+storms_bbox_atlantic <- storms_sf |>
+  st_transform(atlantic_crs) |>
   st_bbox()
 
 ggplot(data = storms_sf) +
@@ -170,9 +173,9 @@ ggplot(data = storms_sf) +
   geom_sf(aes(color = wind)) +
   geom_sf(data = coastline, color = "black") +
   coord_sf(
-    xlim = storms_bbox_lambert[c("xmin", "xmax")],
-    ylim = storms_bbox_lambert[c("ymin", "ymax")],
-    crs = "EPSG:3035"
+    xlim = storms_bbox_atlantic[c("xmin", "xmax")],
+    ylim = storms_bbox_atlantic[c("ymin", "ymax")],
+    crs = atlantic_crs
   ) +
   scale_color_distiller(
     palette = "YlOrRd",
@@ -182,13 +185,15 @@ ggplot(data = storms_sf) +
 # convert from points to lines
 storm_tracks <- storms_sf |>
   summarise(
+    # check for all NA values first because max() warns if there are none left
     category = if_else(
       all(is.na(category)),
       NA,
       max(category, na.rm = TRUE)
     ),
     # combine geometry by year and name
-    geometry = st_union(geometry),
+    # NOTE: st_union() reorders points so use st_combine() to keep tracks in order
+    geometry = st_combine(geometry),
     .by = c(year, name)
   ) |>
   # convert multi-point geometry to linestring
@@ -216,27 +221,23 @@ ggplot(data = storms_sf) +
 # transform the CRS using coord_sf
 ggplot(data = storms_sf) +
   geom_sf(aes(color = status)) +
-  coord_sf(crs = "EPSG:3035")
+  coord_sf(crs = atlantic_crs)
 
 # or transform the data before using it with ggplot()
 storms_sf |>
-  st_transform(2804) |>
+  st_transform(atlantic_crs) |>
   ggplot() +
   geom_sf(aes(color = status))
 
 ## More complex mapping example ----
-storms_bbox <- storms_sf |>
-  st_transform("EPSG:3035") |>
-  st_bbox()
-
 storms_map <- ggplot() +
   geom_sf(data = countries, fill = "white") +
   geom_sf(data = storms_sf, aes(color = category), alpha = 0.3) +
   geom_sf(data = coastline, color = "black") +
   coord_sf(
-    xlim = storms_bbox_lambert[c("xmin", "xmax")],
-    ylim = storms_bbox_lambert[c("ymin", "ymax")],
-    crs = "EPSG:3035"
+    xlim = storms_bbox_atlantic[c("xmin", "xmax")],
+    ylim = storms_bbox_atlantic[c("ymin", "ymax")],
+    crs = atlantic_crs
   )
 
 storms_map <- storms_map +
@@ -249,7 +250,7 @@ storms_map <- storms_map +
 
 storms_map <- storms_map +
   labs(
-    title = "Atlantic hurricanes by category, 1975-2021",
+    title = "Atlantic hurricanes by category, 1975-2024",
     caption = "Data: NOAA Atlantic hurricane database best track data via the {dplyr package}"
   )
 
