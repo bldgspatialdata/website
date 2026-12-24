@@ -1,20 +1,25 @@
-pkg_install(c(
-  "labelled",
-  "googlesheets4",
-  "DataEditR",
-  "gtsummary",
-  "pointblank"
-))
+# pak::pkg_install(c(
+#   "tidyverse",
+#   "sf",
+#   "arcgislayers",
+#   "labelled",
+#   "googlesheets4",
+#   "DataEditR",
+#   "clipr",
+#   "gtsummary",
+#   "pointblank"
+# ))
 
 # Load required packages ----
 library(tidyverse)
 library(sf)
-# library(arcgislayers)
+library(arcgislayers)
 library(labelled) # https://larmarange.github.io/labelled/
+library(googlesheets4)
 
 # Get started by reading data with arcgislayers (or sf if you prefer) ----
 
-url <- "https://geodata.baltimorecity.gov/egis/rest/services/CitiMap/DOT_Layers/MapServer/5"
+url <- "https://baltegis.baltimorecity.gov/server/rest/services/CitiMap/DOT_Layers/MapServer/5"
 
 layer <- arc_open(url)
 
@@ -32,11 +37,9 @@ data_dict <- generate_dictionary(data, details = "full")
 # library(DataEditR)
 # data_edit(mtcars)
 
-# You can save to a file or to a service like Google Sheets
+# You can save to a file or to a service like Google Sheets or Excel
 
 ##  Creating a data dictionary with Google Sheets ----
-
-library(googlesheets4)
 
 # If you have not used googlesheets4, you need to grant permission for the
 # package to access your account
@@ -46,7 +49,11 @@ write_sheet(data_dict, ss = ss, sheet = "dictionary")
 
 gs4_browse(ss)
 
-## Setting variable labels ----
+# Or you can use `clipr::write_clip()` to copy the dataframe and bring the information to the application of your choice
+
+clipr::write_clip(data_dict)
+
+## Setting variable labels manually ----
 
 updated_data_dict <- read_sheet(
   "https://docs.google.com/spreadsheets/d/1NdOJ-_zpVjTH3bqrH1vp4u5VqEHkVw2oXDt5c5kcp1s/edit?usp=sharing"
@@ -56,7 +63,14 @@ print(updated_data_dict$label)
 
 labelled_data <- set_variable_labels(data, .labels = updated_data_dict$label)
 
+# Drop geometry because gtsummary and pointblank don't handle it well
 labelled_data <- st_drop_geometry(labelled_data)
+
+## Setting variable labels from an ArcGIS FeatureLayer (if available) ---
+
+pull_field_aliases(layer)
+
+set_layer_aliases(data, layer, alias = "label")
 
 # RStudio supports labelled variable names in View
 View(labelled_data)
