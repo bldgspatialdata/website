@@ -1,7 +1,0 @@
----
-title: "Exercise 09"
-order: 9
-date-modified: last-modified
----
-
-ℹ️ See [week {{< meta order >}}](https://bldgspatialdata.github.io/website/weeks/week_0{{< meta order >}}.html) for related slides and readings
