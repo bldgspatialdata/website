@@ -12,7 +12,7 @@ slides:
 
 This week combines the topic originally scheduled for week 7 with the topic for week 9.
 
-On thee topic of functions:
+On the topic of functions:
 
 - Introduce process of refactoring code to write functions
 - Practice naming functions and adding comments to functions

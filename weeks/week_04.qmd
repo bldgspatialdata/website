@@ -5,7 +5,7 @@ subtitle: Transforming data with `{dplyr}`
 date: 2026-02-18
 image: /slides/images/whole-game.png
 slides:
-  title: Transforming data with `{dplyr}` and `{tidyr}`
+  title: Transforming data with `{dplyr}`
   file: data-transformation.qmd
 exercise:
   title: Exercise 03
@@ -21,9 +21,9 @@ Friday, February 13 is the last day to make changes to your schedule, to change 
 
 ## Overview
 
-This week includes a review of data visualization and mapping with `{ggplot}` review, an introduction to data transformation with `{dplyr}`, and an initial discussion of using `{dplyr}` with `sf` objects.
+This week includes a review of data visualization and mapping with `{ggplot2}`, an introduction to data transformation with `{dplyr}`, and an initial discussion of using `{dplyr}` with `sf` objects.
 
-#### Key Objectives
+### Key Objectives
 
 -   Review the concept of "tidy", analysis-friendly data
 -   Introduce the "verbs" of data wrangling with `{dplyr}`

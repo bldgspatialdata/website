@@ -12,7 +12,7 @@ slides:
 
 ## Overview
 
-OpenStreetMap is both the largest community-created map of the world and a free, open-source geographic database. We will learn to edit OpenStreetMap and accessing OSM data using R for visualization and analysis.
+OpenStreetMap is both the largest community-created map of the world and a free, open-source geographic database. We will learn to edit OpenStreetMap and access OSM data using R for visualization and analysis.
 
 ### Key Objectives
 
@@ -23,7 +23,7 @@ OpenStreetMap is both the largest community-created map of the world and a free,
 ## Prepare
 
 :::{.callout-tip collapse=false icon=true}
-Editing OpenStreetMap, requires an OSM account. If you don't have an OSM account already, please [set up an account](https://www.openstreetmap.org/user/new) before class this Wednesday and share your username as part of your weekly check-in response.
+Editing OpenStreetMap requires an OSM account. If you don't have an OSM account already, please [set up an account](https://www.openstreetmap.org/user/new) before class this week and share your username as part of your weekly check-in response.
 :::
 
 {{< include _readings_osm.qmd >}}

@@ -13,7 +13,7 @@ exercise:
 
 ## Overview
 
-This week is to learn to use `{dplyr}` and `{sf}` in combination to create and manipulate attributes associated with spatial data.
+This week, we are learning to use `{dplyr}` and `{sf}` in combination to create and manipulate attributes associated with spatial data.
 
 ### Key Objectives
 

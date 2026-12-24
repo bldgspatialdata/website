@@ -12,7 +12,7 @@ slides:
 
 ## Overview
 
-#### Key Objectives
+### Key Objectives
 
 - Introduce spatial, geometry, and geometric operations in `{sf}`
 - Practice using geometry operations for buffering or simplifying features

@@ -3,7 +3,7 @@ title: Week 7
 order: 7
 date: 2026-03-11
 subtitle: Tidying and joining spatial data
-abstract: This week we are learning to use `{dplyr}` and `{tidyr}` to join tables and switching data between a wide and long format.
+abstract: This week we are learning to use `{dplyr}` and `{tidyr}` to join tables and switch data between wide and long formats.
 unit: Getting started
 image: /slides/images/st_intersects_postgis-intro.png
 slides:
@@ -19,7 +19,7 @@ exercise:
 ### Key Objectives
 
 -   Practice joining tables by attribute with `{dplyr}`
--   Practice converting between wide and long data formats with `dplyr::pivot_longer()` and `dplyr::pivot_wider()`
+-   Practice converting between wide and long data formats with `tidyr::pivot_longer()` and `tidyr::pivot_wider()`
 -   Practice recoding categorical attribute data using the [{forcats}](https://forcats.tidyverse.org/) package
 
 ## Prepare

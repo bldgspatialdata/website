@@ -49,7 +49,7 @@ Our first session starts with a general introduction to the course and a hands-o
 
 - [ ] Install [R and RStudio](https://posit.co/download/rstudio-desktop/) on your computer. If you already have R installed, please check to make sure your installation is up to date. For more details, check out [the Prerequisites section from R for Data Science](https://r4ds.hadley.nz/intro#prerequisites) (one of a few books we'll use in our class).
 
-- [ ] [Sign up for a GitHub user account](https://github.com/signup). I use GitHub to distribute assignments and you will use GitHub to submit assignments. [GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git) is one of the most popular platform for collaborative coding and makes using Git for version control easier. People use GitHub for everything from writing R packages to textbooks!
+- [ ] [Sign up for a GitHub user account](https://github.com/signup). I use GitHub to distribute assignments and you will use GitHub to submit assignments. [GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git) is one of the most popular platforms for collaborative coding and makes using Git for version control easier. People use GitHub for everything from writing R packages to textbooks!
 
 - [ ] Install Git on your computer. One easy option is to [install the GitHub Desktop application](https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop) (which installs Git at the same time). Alternatively, [Happy Git and GitHub for the useR](https://happygitwithr.com/install-git) details a few different ways to [download and install](https://git-scm.com/install/) Git on Windows, OSX, or Linux.
 

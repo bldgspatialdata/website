@@ -3,7 +3,7 @@ title: Week 3
 order: 3
 date: 2025-02-11
 subtitle: Visualizing data and making maps with `{ggplot2}`
-abstract: Learn to make plots and maps using the `{ggplot}` package. Visualization is a key method in learning how to explore, tidy, and interpret data.
+abstract: Learn to make plots and maps using the `{ggplot2}` package. Visualization is a key method in learning how to explore, tidy, and interpret data.
 image: /files/ggplot2_hex_logo.png
 slides:
   title: Visualizing spatial data with `{ggplot2}`
@@ -21,7 +21,7 @@ library(ggplot2)
 
 ## Overview
 
-This week is all about making plots and maps using the `{ggplot}` package. Learning to visualize data is a great place for start learning how to exploring data analytically and understanding the value of tidy data when working with R.
+This week is all about making plots and maps using the `{ggplot2}` package. Learning to visualize data is a great place to start learning how to explore data analytically and understand the value of tidy data when working with R.
 
 ### Key Objectives
 
