@@ -1,8 +1,8 @@
 ### Required readings
 
--   [Ch. 26 Functions](https://r4ds.hadley.nz/functions) in @wickhamDataScienceImport2023
+-   [Ch. 25 Functions](https://r4ds.hadley.nz/functions) in @wickhamDataScienceImport2023
 -   [Ch. 11 Scripts, algorithms and functions](https://r.geocompx.org/algorithms) in @lovelaceGeocomputation2025
--   [Ch. 29 Quarto](https://r4ds.hadley.nz/quarto) in @wickhamDataScienceImport2023
+-   [Ch. 28 Quarto](https://r4ds.hadley.nz/quarto) in @wickhamDataScienceImport2023
 
 ### Optional readings
 
