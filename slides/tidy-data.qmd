@@ -110,13 +110,14 @@ Make implicit missing values explicit with complete(); make explicit missing val
 ------------------------------------------------------------------------
 
 ```{r}
+#| output-location: slide
 library(tidyverse)
 
 city_pop <- tribble(
-  ~City,                      ~`2000`, ~`2010`, ~`2020`,
-  "Baltimore city, Maryland", 300000,  290000,  285000,
-  "Washington, DC",           300000,  315000,  330000,
-  "Richmond, Virginia",       200000,  202000,  210000
+  ~City                      , ~`2000` , ~`2010` , ~`2020` ,
+  "Baltimore city, Maryland" ,  300000 ,  290000 ,  285000 ,
+  "Washington, DC"           ,  300000 ,  315000 ,  330000 ,
+  "Richmond, Virginia"       ,  200000 ,  202000 ,  210000
 )
 
 pivot_longer(
@@ -151,8 +152,6 @@ pivot_wider(
 )
 ```
 
-------------------------------------------------------------------------
-
 ## Tidying messy datasets
 
 -   Column headers are values, not variable names
@@ -164,8 +163,6 @@ pivot_wider(
 ::: footer
 Quoted from the [Tidy data](https://tidyr.tidyverse.org/articles/tidy-data.html) vignette for `{tidyr}` (MIT)
 :::
-
-------------------------------------------------------------------------
 
 ## How would this look if we turn it into tidy data?
 
@@ -201,10 +198,10 @@ The key for both of these tables is `City`:
 ```{r}
 #| output-location: fragment
 city_area <- tribble(
-  ~City,                      ~land_sq_mi,
-  "Baltimore city, Maryland", 81,
-  "Washington, DC",           61,
-  "Richmond, VA",             60
+  ~City                      , ~land_sq_mi ,
+  "Baltimore city, Maryland" ,          81 ,
+  "Washington, DC"           ,          61 ,
+  "Richmond, VA"             ,          60
 )
 
 left_join(

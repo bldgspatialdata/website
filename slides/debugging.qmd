@@ -28,8 +28,6 @@ Excerpted from [So you want to be a wizard](https://wizardzines.com/zines/wizard
 Adapted from [So you want to be a wizard](https://wizardzines.com/zines/wizard/), ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) by Julia Evans.
 :::
 
-----
-
 ## Practice: How to make a reprex
 
 What is a `reprex`? It’s a **repr**oducible **ex**ample, as coined by Romain Francois in a tweet from 2014.

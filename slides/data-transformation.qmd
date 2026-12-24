@@ -50,8 +50,6 @@ Based on [R for Data Science (2e), Ch. 3](https://r4ds.hadley.nz/data-transform)
 - `summarize()`, and
 - the `slice_()` family of functions.
 
-------------------------------------------------------------------------
-
 ## The pipe
 
 . . .
@@ -164,8 +162,6 @@ And here is yet another answer:
 ```{r}
 select(storms, wind, pressure, ends_with("diameter"))
 ```
-
-------------------------------------------------------------------------
 
 # `filter()`
 
@@ -344,6 +340,8 @@ mutate(
 
 `case_when()` is an especially useful vector function with varied applications.
 
+------------------------------------------------------------------------
+
 For example, we can use it to create new categorical variables based on continuous variables (`wind` is measured in knots):
 
 ```{r}
@@ -366,8 +364,6 @@ mutate(
   )
 )
 ```
-
-------------------------------------------------------------------------
 
 # `summarise()`, `group_by()`, and `slice_()`
 
@@ -455,9 +451,7 @@ summarise(
 )
 ```
 
-------------------------------------------------------------------------
-
-# Using data transformation functions with `sf` objects
+# Transforming `sf` objects
 
 First convert storms into a `sf` object:
 
@@ -470,6 +464,10 @@ storms_sf <- st_as_sf(storms, coords = c("long", "lat"), crs = 4326)
 
 us_states <- tigris::states()
 ```
+
+------------------------------------------------------------------------
+
+Then use the same coordinate reference system for both objects:
 
 ```{r}
 storms_sf <- st_transform(storms_sf, crs = 3857)

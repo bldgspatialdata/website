@@ -127,7 +127,17 @@ is_it_wednesday <- function(x) {
 
   "No..."
 }
+```
 
+::: footer
+Source: [Functions](https://style.tidyverse.org/functions.html#return) from [The tidyverse style guide](https://style.tidyverse.org/index.html).
+:::
+
+------------------------------------------------------------------------
+
+Without an early return, the same function needs `else`:
+
+```{r}
 # Bad
 is_it_wednesday <- function(x) {
   wday <- wday(x, label = TRUE)

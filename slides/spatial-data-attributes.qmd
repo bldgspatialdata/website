@@ -6,6 +6,9 @@ title: "Creating and manipulating attributes for spatial data"
 ```{r}
 #| echo: false
 source(here::here("_common.R"))
+knitr::opts_chunk$set(fig.width = 10, fig.asp = 0.5625)
+# Print fewer rows so output fits on a slide
+options(sf_max_print = 5, width = 72)
 ```
 
 ## Setup
@@ -18,8 +21,6 @@ library(sf)
 library(lwgeom)
 library(units)
 ```
-
-------------------------------------------------------------------------
 
 ## Getting started
 
@@ -73,7 +74,7 @@ us_states$geometry
 ------------------------------------------------------------------------
 
 ```{r}
-attributes(us_states)
+attributes(us_states)[c("names", "class", "sf_column")]
 ```
 
 ## Things to remember about `sf` and `sfc` objects
@@ -87,7 +88,7 @@ attributes(us_states)
 ```{r}
 st_crs(us_states)
 
-st_crs(us_states$geometry)
+st_crs(us_states) == st_crs(us_states$geometry)
 ```
 
 ## Things to remember about `sf` and `sfc` objects
@@ -100,7 +101,9 @@ st_crs(us_states$geometry)
 ------------------------------------------------------------------------
 
 ```{r}
-st_drop_geometry(us_states)
+st_drop_geometry(us_states) |>
+  select(STUSPS, NAME, ALAND, AWATER) |>
+  head()
 ```
 
 ## Things to remember about coordinate reference systems
@@ -185,6 +188,8 @@ Attributes are "properties of features ('things') that do not describe the featu
 Here are the attributes for `us_states`:
 
 ```{r}
+#| output-location: slide
+#| collapse: false
 glimpse(st_drop_geometry(us_states))
 ```
 
@@ -219,7 +224,9 @@ Adapted from [Spatial Data Science, Ch. 5](https://r-spatial.org/book/05-Attribu
 What is an example of an attribute with a constant relationship?
 
 ```{r}
-glimpse(us_states)
+us_states |>
+  select(NAME, REGION, DIVISION, ALAND, AWATER, INTPTLAT, INTPTLON) |>
+  glimpse()
 ```
 
 ::: notes
@@ -235,7 +242,9 @@ FIXME: Turn this into a quiz
 What is an example with an aggregate relationship?
 
 ```{r}
-glimpse(us_states)
+us_states |>
+  select(NAME, REGION, DIVISION, ALAND, AWATER, INTPTLAT, INTPTLON) |>
+  glimpse()
 ```
 
 ::: notes
@@ -309,6 +318,10 @@ st_is(us_states, "MULTIPOLYGON")
 ------------------------------------------------------------------------
 
 ```{r}
+#| output-location: slide
+#| collapse: false
+us_states <- select(us_states, DIVISION, NAME)
+
 maryland <- filter(us_states, NAME == "Maryland")
 
 st_filter(us_highways, maryland)
@@ -366,6 +379,8 @@ maryland |>
 You can even work with multiple geometries using this same approach:
 
 ```{r}
+#| output-location: slide
+#| collapse: false
 us_states |>
   mutate(
     area = st_area(geometry),
@@ -373,9 +388,13 @@ us_states |>
   )
 ```
 
+------------------------------------------------------------------------
+
 This works to aggregate features by division:
 
 ```{r}
+#| output-location: slide
+#| collapse: false
 us_states |>
   group_by(DIVISION) |>
   summarise(
@@ -452,13 +471,3 @@ Not all functions work with all geometry types!
 
 - `lwgeom::st_perimeter()`
 - `geosphere::bearing()`
-
-------------------------------------------------------------------------
-
-```{r}
-us_states |>
-  group_by(DIVISION) |>
-  summarise(
-    n_states = n_distinct(NAME)
-  )
-```

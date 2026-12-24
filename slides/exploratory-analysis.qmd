@@ -20,7 +20,11 @@ library(tidyverse)
 
 1.  Improve the quality of your work: "be more organized, more accurate, less likely to miss errors"
 2.  Broaden reach and impact
-3.  Foster data literacy: "others can follow and learn—which can enrich and diversify data ecosystems, practices, and communities"
+3.  Foster data literacy: "others can follow and learn—which can enrich and diversify data ecosystems, practices and communities"
+
+::: footer
+Quoted from and based on Natalia Mazotte, [Working Openly in Data Journalism](https://datajournalism.com/read/handbook/two/working-with-data/ways-of-doing-transparency-in-data-journalism) (2021)
+:::
 
 ## How to open your work?
 
@@ -32,32 +36,44 @@ Consider:
 
 # Exploratory data analysis
 
-This next section is largely excerpted from [R for Data Science (2e) - 11  Exploratory data analysis](https://r4ds.hadley.nz/EDA.html#introduction).
+This section follows [Ch. 10 Exploratory data analysis](https://r4ds.hadley.nz/EDA) in R for Data Science (2e). Quotes, code, and questions from the chapter are credited on each slide.
 
 ## What do you *do* when you *do* exploratory data analysis?
 
-1.  Generate questions about your data.
-2.  Search for answers by visualizing, transforming, and modelling your data.
-3.  Use what you learn to refine your questions and/or generate new questions.
+1.  Ask questions about your data
+2.  Look for answers: visualize, transform, and model
+3.  Use the answers to improve your questions or ask new ones
 
 **"More than anything, EDA is a state of mind."**
 
+::: footer
+Quoted from and based on [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
+
 ## Use questions as tools to guide your investigation
 
-When you ask a question…
+A question gives you a place to look and helps you choose what to plot, model, or transform.
 
--   the question focuses your attention on a specific part of your dataset
--   this helps you decide which graphs, models, or transformations to make.
--   the key to asking *quality* questions is to generate a large *quantity* of questions
+Don't wait for the perfect question: "the key to asking *quality* questions is to generate a large *quantity* of questions."
+
+::: footer
+Quoted from and based on [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ::: notes
 > Your goal during EDA is to develop an understanding of your data. The easiest way to do this is to **use questions as tools to guide your investigation**. When you ask a question, the question focuses your attention on a specific part of your dataset and helps you decide which graphs, models, or transformations to make.
+
+Quoted from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
 :::
 
 ## Two useful questions to start
 
-1.  What type of variation occurs within my variables?
-2.  What type of covariation occurs between my variables?
+1.  "What type of variation occurs within my variables?"
+2.  "What type of covariation occurs between my variables?"
+
+::: footer
+Quoted from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ## What are you "exploring" when you do exploratory data analysis?
 
@@ -72,6 +88,8 @@ When you start with a dataset, you might do something where you look at the gene
 
 ::: notes
 "These work really well when you’ve got a small amount of data, but when you have more data, you are generally limited by how much you can read."
+
+FIXME: Add missing source for this quote (it is not from the current edition of R for Data Science)
 :::
 
 ## Tabular summaries
@@ -96,9 +114,13 @@ Types of values to explore:
 
 ### Typical values
 
--   Which values are the most common? Why?
--   Which values are rare? Why? Does that match your expectations?
--   Can you see any unusual patterns? What might explain them?
+-   What values show up most often? What values hardly ever show up?
+-   Is that what you expected? Why or why not?
+-   Do you see any patterns you can't explain yet?
+
+::: footer
+Based on [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ------------------------------------------------------------------------
 
@@ -110,14 +132,22 @@ ggplot(smaller, aes(x = carat)) +
   geom_histogram(binwidth = 0.01)
 ```
 
+::: footer
+Code from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
+
 #### Sub-groups
 
-To understand the subgroups, ask:
+When values fall into clusters, ask:
 
--   How are the observations within each subgroup similar to each other?
--   How are the observations in separate clusters different from each other?
--   How can you explain or describe the clusters?
--   Why might the appearance of clusters be misleading?
+-   What do the observations in a cluster have in common?
+-   What sets one cluster apart from another?
+-   What could explain the clusters?
+-   Could the clusters be misleading?
+
+::: footer
+Based on [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ### Unusual values
 
@@ -128,19 +158,31 @@ ggplot(diamonds, aes(x = y)) +
   geom_histogram(binwidth = 0.5)
 ```
 
+::: footer
+Code from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
+
 ### Unusual values
 
-Handling unusual values can include:
+Options for handling unusual values include:
 
--   Dropping observations with unusual values
--   Replacing unusual values with missing values
+-   Replacing unusual values with missing values (`NA`)
+-   Dropping observations with unusual values (usually *not* the best choice)
 
-If unusual values are the result of a issue with the data import or original data collection, these issues can be addressed by re-coding or cleaning data.
+One bad value doesn't mean the rest of the observation is wrong. Drop the row and you lose the good values too.
+
+If unusual values are the result of an issue with the data import or original data collection, these issues can be addressed by re-coding or cleaning data.
+
+::: footer
+Based on [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ## Covariation
 
 ::: notes
 > **Covariation** is the tendency for the values of two or more variables to vary together in a related way. The best way to spot covariation is to visualize the relationship between two or more variables.
+
+Quoted from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
 :::
 
 ### A categorical and a numerical variable
@@ -150,12 +192,20 @@ ggplot(diamonds, aes(x = price)) +
   geom_freqpoly(aes(color = cut), binwidth = 500, linewidth = 0.75)
 ```
 
+::: footer
+Code from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
+
 ### Two categorical variables
 
 ```{r}
 ggplot(diamonds, aes(x = cut, y = color)) +
   geom_count()
 ```
+
+::: footer
+Code from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ### Two numerical variables
 
@@ -164,20 +214,29 @@ ggplot(smaller, aes(x = carat, y = price)) +
   geom_point()
 ```
 
+::: footer
+Code from [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
+
 ## Patterns and models
 
-If a systematic relationship exists between two variables it will appear as a pattern in the data. If you spot a pattern, ask yourself:
+When two variables are related, you will usually see a pattern in a plot. Before you trust it, ask:
 
--   Could this pattern be due to coincidence (i.e. random chance)?
--   How can you describe the relationship implied by the pattern?
--   How strong is the relationship implied by the pattern?
--   What other variables might affect the relationship?
--   Does the relationship change if you look at individual subgroups of the data?
+-   Could this be chance?
+-   What does the pattern look like, and how strong is it?
+-   Could another variable explain it?
+-   Does it hold up within subgroups?
+
+::: footer
+Based on [R for Data Science (2e), Ch. 10](https://r4ds.hadley.nz/EDA) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/))
+:::
 
 ## Exploratory Data Analysis Checklist
 
 From [The Art of Data Science](https://bookdown.org/rdpeng/artofdatascience/) (2017) by Roger D. Peng and Elizabeth Matsui:
 
+::::: columns
+::: {.column width="50%"}
 1.  Formulate your question
 
 2.  Read in your data
@@ -187,7 +246,9 @@ From [The Art of Data Science](https://bookdown.org/rdpeng/artofdatascience/) (2
 4.  Look at the top and the bottom of your data
 
 5.  Check your “n”s
+:::
 
+::: {.column width="50%"}
 6.  Validate with at least one external data source
 
 7.  Make a plot
@@ -195,6 +256,8 @@ From [The Art of Data Science](https://bookdown.org/rdpeng/artofdatascience/) (2
 8.  Try the easy solution first
 
 9.  Follow up
+:::
+:::::
 
 ## Tools for exploring data with visualizations
 

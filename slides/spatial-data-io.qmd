@@ -8,6 +8,12 @@ format:
     number-sections: false
 ---
 
+```{r}
+#| include: false
+# Print fewer rows so output fits on a slide
+options(sf_max_print = 5, pillar.print_max = 5, pillar.print_min = 5)
+```
+
 ## Overview
 
 - Spatial data is everywhere
@@ -246,12 +252,14 @@ library(sf)
 ```{r}
 drivers <- sf::st_drivers()
 
-drivers
+head(drivers[, c("name", "long_name", "write")], 10)
 ```
 
 ## Read data from a URL using `{sf}`
 
 `read_sf()` works well with a direct link to a spatial data file. (`st_read()` does the same thing but prints a summary and returns a data frame instead of a tibble.)
+
+------------------------------------------------------------------------
 
 Read a GeoJSON file:
 
@@ -373,9 +381,12 @@ read_sf(
 )
 ```
 
+------------------------------------------------------------------------
+
 But a FeatureServer URL that includes the output format *does* work:
 
 ```{r}
+#| output-location: slide
 read_sf(
   "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MDOT_SHA_County_Boundaries/FeatureServer/0/query?outFields=*&where=1%3D1&f=geojson"
 )
@@ -386,13 +397,17 @@ read_sf(
 For ArcGIS Feature Services, the `{arcgislayers}` package is the recommended way to access data:
 
 ```{r}
+#| output-location: slide
 library(arcgislayers)
 
 feature_url <- arc_open(
   "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MDOT_SHA_County_Boundaries/FeatureServer/0"
 )
 
-arc_select(feature_url)
+arc_select(
+  feature_url,
+  fields = c("COUNTY_NAME", "COUNTY_ABBREVIATION")
+)
 ```
 
 ## Example: ArcGIS Portal Items with `arc_open`
@@ -413,7 +428,12 @@ Use the format "{Field_name} {Operator} {Value or String}" to build a query and 
 
 Check out the [SQL reference for ArcGIS query expressions](https://pro.arcgis.com/en/pro-app/latest/help/mapping/navigation/sql-reference-for-elements-used-in-query-expressions.htm) for more information.
 
+------------------------------------------------------------------------
+
+Find 311 requests closed in the first five days of 2024:
+
 ```{r}
+#| output-location: slide
 url <- "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/311_Customer_Service_Requests_2024/FeatureServer/0"
 
 layer <- arc_open(url)
@@ -421,6 +441,7 @@ layer <- arc_open(url)
 arc_select(
   layer,
   where = "CloseDate > date '2024-01-01' AND CloseDate < date '2024-01-06'",
+  fields = c("SRType", "CreatedDate", "CloseDate"),
   n_max = 10
 )
 ```
@@ -430,6 +451,7 @@ arc_select(
 `mapboxapi::mb_isochrone()` allows access to the [Mapbox Isochrone API](https://docs.mapbox.com/api/navigation/isochrone/):
 
 ```{r}
+#| output-location: slide
 library(mapboxapi)
 
 walk_5min <- mb_isochrone(
@@ -446,6 +468,8 @@ walk_5min
 `mapboxapi::addMapboxTiles()` provides easy access to the [Mapbox Static Tiles API](https://docs.mapbox.com/api/maps/static-tiles/):
 
 ```{r}
+#| output-location: slide
+#| out-height: "550px"
 library(leaflet)
 
 leaflet(walk_5min) |>

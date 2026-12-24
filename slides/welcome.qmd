@@ -115,14 +115,19 @@ A few things about me:
 I believe in the potential of data to build power, inform collective action, and make change in the world
 :::
 
-## What are our toolkit for this class?
+## What is our toolkit for this class?
 
+::::: columns
+::: {.column width="65%"}
 -   Programming tools
     -   R (a programming language)
     -   RStudio (an Integrated Development Environment - IDE)
     -   tidyverse (a family of R packages)
     -   sf (a R package for spatial data)
     -   Quarto (a open-source publishing system for mixing text and code)
+:::
+
+::: {.column width="35%"}
 -   Reproducibility tools
     -   Git
     -   GitHub
@@ -130,6 +135,8 @@ I believe in the potential of data to build power, inform collective action, and
     -   Course website
     -   GitHub classroom
     -   Discord
+:::
+:::::
 
 ::: notes
 Adapted from <https://datasciencebox.org/course-materials/_slides/u1-d02-toolkit-r/u1-d02-toolkit-r#2>
@@ -196,7 +203,7 @@ The proposal and presentation will both be built with [Quarto](https://quarto.or
 ![](images/book_cover_r2.jpg)
 
 ::: footer
-Note that this book also includes extensive information on raster data. This is *not* a topic covered in any detail as part of this class and can be skipped.
+You can skip the material on raster data, which is *not* covered in this class.
 :::
 
 ### Other readings and resources

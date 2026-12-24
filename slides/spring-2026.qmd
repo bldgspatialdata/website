@@ -43,7 +43,7 @@ You can also use the [`file` parameter](https://quarto.org/docs/reference/cells/
 
 **Is it possible to construct a yearly time series for census variables at the tract level, given that ACS data are primarily available as 5-year estimates?**
 
-Yes! You can compare non-overlapping estimates for the 3-year and 5-year estimates. For example, 2020-2024 5-year data can be compared to 2017-2019 5-year data. Census guidance on comparisons is available for each year ([see 2024](https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html)) with more information on variables or tables that may have changed. The time-series tables from the [National Historical Geographic Information System (NHGIS)](https://www.nhgis.org/) is another source for Census data that you can compare over time.
+Yes! You can compare non-overlapping estimates for the 3-year and 5-year estimates. For example, 2020-2024 5-year data can be compared to 2015-2019 5-year data. Census guidance on comparisons is available for each year ([see 2024](https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html)) with more information on variables or tables that may have changed. The time-series tables from the [National Historical Geographic Information System (NHGIS)](https://www.nhgis.org/) is another source for Census data that you can compare over time.
 
 ------------------------------------------------------------------------
 
@@ -213,8 +213,7 @@ nycflights13::flights |>
   # for each airline, summarize the number of airports where it is
   # the most delayed airline
   summarise(n = n(), .by = carrier) |>
-  slice_head(n = 5) |>
-  arrange(desc(n)) |>
+  slice_max(order_by = n, n = 5) |>
   rename(Carrier = carrier, `Number of Airports` = n) |>
   gt::gt()
 ```
@@ -361,6 +360,7 @@ ggplot() +
 But... this does not work! Do you know why?
 
 ```{r}
+#| error: true
 ggplot() +
   geom_sf(us_states, aes(fill = total_pop_15))
 ```

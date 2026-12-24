@@ -23,6 +23,7 @@ library(spData)
 #| echo: false
 #| message: false
 source(here::here("_common.R"))
+knitr::opts_chunk$set(fig.width = 10, fig.asp = 0.5625)
 
 ges668_plot_theme <- hrbrthemes::theme_ipsum_pub(
   base_family = "Atkinson Hyperlegible",
@@ -58,6 +59,7 @@ ges668_plot_theme <- hrbrthemes::theme_ipsum_pub(
 
 ### Anscombe's quartet
 
+::: {style="font-size: 65%;"}
 ```{r}
 #| echo: false
 Tmisc::quartet |>
@@ -68,6 +70,7 @@ Tmisc::quartet |>
   tt_style(i = 0, bold = TRUE) |>
   setNames(rep(c("set", "x", "y"), 4))
 ```
+:::
 
 A little hard to read!
 
@@ -80,6 +83,7 @@ To understand how visualization supports validation, we can take at the Anscombe
 Take a look at the data using some summary statistics:
 
 ```{r}
+#| output-location: slide
 #| fig-asp: 0.5625
 Tmisc::quartet |>
   summarise(
@@ -102,6 +106,7 @@ Get the mean, standard deviation, and Pearson correlation coefficient for x and 
 Now, take another look using a plot:
 
 ```{r}
+#| output-location: slide
 #| fig-asp: 0.5625
 Tmisc::quartet |>
   ggplot(aes(x, y, color = set)) +
@@ -337,12 +342,14 @@ Next, we are going to use the `storms` data included with `{dplyr}`.
 Take a quick look at `storms` using `glimpse()`:
 
 ```{r}
+#| output-location: slide
 #| code-fold: false
+#| collapse: false
 glimpse(storms)
 ```
 
 ::: footer
-Remember! Each row is an *(observation** of a storm, not a individual storm.
+Remember! Each row is an **observation** of a storm, not an individual storm.
 :::
 
 ------------------------------------------------------------------------
@@ -381,6 +388,7 @@ This is the first step in creating a plot that we can add layers to. Parameters 
 Next, we can set the mapping using the `aes()` function. We can start by mapping `long` (longitude) to `x` and `lat` (latitude) to `y`:
 
 ```{r}
+#| output-location: slide
 ggplot(
   data = storms,
   mapping = aes(
@@ -389,6 +397,8 @@ ggplot(
   )
 )
 ```
+
+------------------------------------------------------------------------
 
 Before we can see any data, we need to tell `ggplot()` how we want to represent the data using layers.
 
@@ -405,6 +415,7 @@ Layers in `{ggplot2}` are most often added using "geoms" (short for geometry) fu
 Let's give it a try using `geom_point()`:
 
 ```{r}
+#| output-location: slide
 ggplot(
   data = storms,
   mapping = aes(
@@ -420,6 +431,7 @@ ggplot(
 You can define the `data` and `mapping` parameters globally using `ggplot()` or locally for a single geom function. This code does the exact same thing as the prior block:
 
 ```{r}
+#| output-location: slide
 ggplot() +
   geom_point(
     mapping = aes(
@@ -429,8 +441,6 @@ ggplot() +
     data = storms
   )
 ```
-
-------------------------------------------------------------------------
 
 ### What is this `+` operator?
 
@@ -637,6 +647,7 @@ That first map may not look much different.
 But converting the data to a `sf` object allows us to use `coord_sf()` to transform the coorindate reference system on the fly:
 
 ```{r}
+#| output-location: slide
 # An equal-area projection centered on the North Atlantic
 atlantic_crs <- "+proj=laea +lat_0=35 +lon_0=-60"
 
@@ -650,6 +661,7 @@ ggplot(data = storms_sf) +
 This is equivalent to converting the coordinate reference system in advance using `st_transform()`:
 
 ```{r}
+#| output-location: slide
 storms_sf |>
   st_transform(atlantic_crs) |>
   ggplot() +
@@ -686,6 +698,7 @@ ggplot() +
 But the map is zoomed out to show the whole world—not just the north Atlantic storm observations. We can use the xlim and ylim parameters of `coord_sf()` to "zoom" in on a smaller area:
 
 ```{r}
+#| output-location: slide
 storms_bbox <- storms_sf |>
   st_transform(atlantic_crs) |>
   st_bbox()
@@ -708,6 +721,7 @@ storms_map
 Try adding a scale:
 
 ```{r}
+#| output-location: slide
 storms_map <- storms_map +
   scale_color_distiller(
     type = "seq",
@@ -724,6 +738,7 @@ storms_map
 Now try adding some labels:
 
 ```{r}
+#| output-location: slide
 storms_map <- storms_map +
   labs(
     title = "Atlantic hurricanes by category, 1975-2024",
@@ -738,6 +753,7 @@ storms_map
 Lastly, we can adjust the theme:
 
 ```{r}
+#| output-location: slide
 storms_map +
   theme_minimal() +
   theme(

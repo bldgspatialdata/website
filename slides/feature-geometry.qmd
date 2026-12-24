@@ -6,8 +6,14 @@ date: 2023-09-27
 image: "images/st_intersects_postgis-intro.png"
 format:
   revealjs:
-    output-location: column-fragment
+    output-location: fragment
 ---
+
+```{r}
+#| include: false
+# Print fewer rows so output fits on a slide
+options(sf_max_print = 5)
+```
 
 ## Getting started
 
@@ -22,8 +28,7 @@ options(tigris_use_cache = TRUE)
 ------------------------------------------------------------------------
 
 ```{r}
-options("tigris_use_cache" = TRUE)
-us_states <- states()
+us_states <- select(states(), REGION, DIVISION, STUSPS, NAME)
 us_highways <- primary_roads()
 maryland <- filter(us_states, NAME == "Maryland")
 lower48 <- filter(
@@ -100,6 +105,7 @@ sf
 `st_filter()` defaults to intersecting geometries:
 
 ```{r}
+#| output-location: slide
 st_filter(
   us_states,
   maryland
@@ -111,6 +117,7 @@ st_filter(
 `st_filter()` can also support alternate topological relations:
 
 ```{r}
+#| output-location: slide
 st_filter(
   us_states,
   maryland,
@@ -129,6 +136,7 @@ Figure from [Geocomputation with R, Ch. 4](https://r.geocompx.org/spatial-operat
 ### Spatial joins
 
 ```{r}
+#| output-location: slide
 st_join(maryland, us_highways)
 ```
 
@@ -137,6 +145,7 @@ st_join(maryland, us_highways)
 Use `st_is_within_distance()` as the `join` predicate to join features that are near each other but may not overlap:
 
 ```{r}
+#| output-location: slide
 st_join(
   us_highways,
   maryland,
@@ -152,6 +161,7 @@ st_join(
 You can also use a predicate for a spatial filter using the base R syntax:
 
 ```{r}
+#| output-location: slide
 is_hwy_within_dist <- st_is_within_distance(
   us_highways,
   maryland,
@@ -166,6 +176,7 @@ us_highways[is_hwy_within_dist, ]
 Or using `filter()` if you use the name of the geomtery column (and convert the matrix output into a logical vector):
 
 ```{r}
+#| output-location: slide
 filter(
   us_highways,
   as.logical(st_is_within_distance(
@@ -180,7 +191,8 @@ filter(
 ### Spatial aggregation
 
 ```{r}
-us_divisions <- us_states |>
+#| out-width: 75%
+us_divisions <- lower48 |>
   group_by(DIVISION) |>
   summarise(
     geometry = st_union(geometry)
@@ -201,12 +213,6 @@ plot(us_divisions[, 1])
 ### Simplification
 
 ```{r}
-#| eval: false
-st_simplify(lower48, dTolerance = 100000)[, 1]
-```
-
-```{r}
-#| echo: false
 plot(st_simplify(lower48, dTolerance = 100000)[, 1])
 ```
 
@@ -237,6 +243,7 @@ plot(st_intersection(us_highways, maryland)[, 1])
 ### Unions
 
 ```{r}
+#| out-width: 75%
 us_highways_union <- us_highways |>
   group_by(RTTYP) |>
   summarise(

@@ -47,7 +47,9 @@ Individual users, developers, and researchers are using OSM data for:
 
 ### Microsoft Flight Simulator
 
-![](images/2020-08-21_microsoft-flight-simulator_the-verge.png) [Courtesy The Verge](https://www.theverge.com/2020/8/21/21395084/microsoft-flight-simulator-melbourne-obelish-openstreetmap-bing-maps-data-glitch)
+![](images/2020-08-21_microsoft-flight-simulator_the-verge.png)
+
+[Courtesy The Verge](https://www.theverge.com/2020/8/21/21395084/microsoft-flight-simulator-melbourne-obelish-openstreetmap-bing-maps-data-glitch)
 
 ### People for Bikes City Ratings
 
@@ -94,7 +96,9 @@ Learn more in the [Good practice section](https://wiki.openstreetmap.org/wiki/Go
 
 ### Contributing with the iD Editor
 
-![](images/umbc-area-open-street-map-editor.png) Learn [how to use the iD Editor](https://learnosm.org/en/beginner/id-editor/).
+![](images/umbc-area-open-street-map-editor.png)
+
+Learn [how to use the iD Editor](https://learnosm.org/en/beginner/id-editor/).
 
 ### Contributing with the JOSM Editor
 
@@ -104,7 +108,9 @@ Try out [JOSM](https://live.osgeo.org/en/overview/josm_overview.html)---the desk
 
 ### Contributing with the Humanitarian OpenStreetMap Tasking Manager
 
-![](images/hot-open-street-map-morocco.png) Try [the HOT Tasking Manager](https://tasks.hotosm.org/).
+![](images/hot-open-street-map-morocco.png)
+
+Try [the HOT Tasking Manager](https://tasks.hotosm.org/).
 
 ### Contributing with StreetComplete
 
@@ -116,7 +122,9 @@ Learn [about StreetComplete](https://streetcomplete.app/).
 
 ## Downloading data with overpass turbo
 
-![](images/overpass-turbo-screenshot.png) [*overpass turbo*](https://overpass-turbo.eu), a web-based data filtering tool for [OpenStreetMap](http://www.openstreetmap.org/), can run Overpass API queries and analyze the resulting OSM data interactively on a map.
+![](images/overpass-turbo-screenshot.png)
+
+[*overpass turbo*](https://overpass-turbo.eu), a web-based data filtering tool for [OpenStreetMap](http://www.openstreetmap.org/), can run Overpass API queries and analyze the resulting OSM data interactively on a map.
 
 ## Open Historical Map
 

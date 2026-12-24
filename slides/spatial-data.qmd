@@ -13,6 +13,8 @@ library(tidyverse)
 library(sf)
 library(units)
 options("tigris_use_cache" = TRUE)
+# Print fewer rows so output fits on a slide
+options(sf_max_print = 5, pillar.print_max = 10)
 ```
 
 ## Overview
@@ -186,13 +188,17 @@ The `sf` vignette [Simple Feature for R](https://r-spatial.github.io/sf/articles
 
 ```{r}
 nc <- st_read(system.file("shape/nc.shp", package = "sf"))
-
-nc
 ```
 
 ::: footer
 `<-` and `=` both work as **assignment operators** that *assign* an object or the output from a function into a new object.
 :::
+
+------------------------------------------------------------------------
+
+```{r}
+nc
+```
 
 ### Pulling out the `sfc` list
 
@@ -208,7 +214,9 @@ st_geometry(nc)
 `sfc` objects have attributes for the coordinate reference system (`crs`), bounding box (`bbox`), precision, and number of empty geometries (`n_empty`).
 
 ```{r}
-attributes(st_geometry(nc))
+names(attributes(st_geometry(nc)))
+
+st_bbox(nc)
 ```
 
 ### Pulling out a `sfg` object
@@ -228,8 +236,6 @@ st_point(c(0, 1))
 
 st_linestring(matrix(c(0, 0, 1, 1), , 2))
 ```
-
-------------------------------------------------------------------------
 
 ## Take a look at `{sf}` and the tidyverse in action
 
@@ -272,7 +278,7 @@ md <- st_read("files/md_counties.gpkg")
 Or, if you drop the geometry, a `sf` object is just like a spreadsheet:
 
 ```{r}
-st_drop_geometry(md)
+as_tibble(st_drop_geometry(md))
 ```
 
 ### Ploting `sf` objects
@@ -293,7 +299,7 @@ You can summarize data using the `summary()` function:
 
 ```{r}
 #| name: summary
-summary(md)
+summary(md[, c("NAME", "ALAND", "AWATER")])
 ```
 
 ::: footer
@@ -348,6 +354,7 @@ Take a peek at the values of the data with the `glimpse()` function from `{dplyr
 
 ```{r}
 #| name: glimpse
+#| output-location: slide
 glimpse(md)
 ```
 
@@ -413,7 +420,7 @@ balt_area <- st_buffer(balt_center, dist = as_units(25, "mi"))
 
 balt_area_counties <- st_filter(md, balt_area, .predicate = st_intersects)
 
-balt_area_counties
+balt_area_counties["NAME"]
 ```
 
 ### Using `{sf}` for spatial transformations
