@@ -3,6 +3,8 @@
 - @bryan2017
 - [Ch. 1 Introduction](https://r.geocompx.org/intro) in @lovelaceGeocomputation2025
 - [Ch. 2 Geographic data in R](https://r.geocompx.org/spatial-class) in @lovelaceGeocomputation2025
+    -   **Focus on:** sections 2.2.1 to 2.2.7 (simple features, basic maps, and the `sf` class), 2.4 (coordinate reference systems), and 2.5 (units)
+    -   **Skip:** 2.2.8 (sfheaders), 2.2.9 (S2), and 2.3 (raster data)
 
 <!--# - @brunsdonOpeningPracticeSupporting2021 move to wk2? -->
 

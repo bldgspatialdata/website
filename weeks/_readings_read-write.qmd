@@ -1,6 +1,8 @@
 ### Required readings
 
 -   [Ch. 8 Geographic data I/O](https://r.geocompx.org/read-write) in @lovelaceGeocomputation2025
+    -   **Focus on:** sections 8.2 (file formats), 8.3.1 and 8.4.1 (reading and writing vector data), 8.5 to 8.6 (geoportals and data packages), and 8.8 (web services)
+    -   **Skip:** 8.3.2 and 8.4.2 (raster data)
 -   [Ch. 20 Spreadsheets](https://r4ds.hadley.nz/spreadsheets) in @wickhamDataScienceImport2023
 
 ### Optional readings

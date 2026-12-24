@@ -3,6 +3,8 @@
 -   [Ch. 3 Data Organization](https://datamgmtinedresearch.com/structure) in @lewisDataManagementLargeScale2024
 -   [Ch. 3 Data transformation](https://r4ds.hadley.nz/data-transform) in @wickhamDataScienceImport2023
 -   [Ch. 3 Attribute data operations](https://r.geocompx.org/attr) in @lovelaceGeocomputation2025
+    -   **Skip:** 3.3 (raster objects)
+    -   **In class:** the book often uses base R, like `world[world$area_km2 < 10000, ]`. We usually use `{dplyr}` for the same thing, like `filter(world, area_km2 < 10000)`.
 
 ### Optional readings
 

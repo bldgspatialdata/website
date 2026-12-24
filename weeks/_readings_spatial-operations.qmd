@@ -2,3 +2,6 @@
 
 -   @pebesmaManipulatingSimpleFeature2016
 -   [Ch. 4 Spatial data operations](https://r.geocompx.org/spatial-operations) in @lovelaceGeocomputation2025
+    -   **Focus on:** sections 4.2.1 to 4.2.3 and 4.2.5 to 4.2.8 (vector data)
+    -   **Skip:** 4.2.4 (DE-9IM strings) and 4.3 (raster data)
+    -   **In class:** the book often uses base R, like `x[y, , op = st_touches]`. We usually use `st_filter(x, y, .predicate = st_touches)` for the same thing.

@@ -3,3 +3,5 @@
 <!-- TODO: Consider moving this reading on Joins to the session on tidy data -->
 -   [Ch. 19 Joins](https://r4ds.hadley.nz/joins) in @wickhamDataScienceImport2023
 -   [Ch. 5 Geometry operations](https://r.geocompx.org/geometry-operations) in @lovelaceGeocomputation2025
+    -   **Focus on:** sections 5.2.1 to 5.2.3 and 5.2.5 to 5.2.8 (vector data)
+    -   **Skip:** 5.2.4 (affine transformations) and 5.3 (raster data)

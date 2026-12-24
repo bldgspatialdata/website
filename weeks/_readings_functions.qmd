@@ -2,6 +2,8 @@
 
 -   [Ch. 25 Functions](https://r4ds.hadley.nz/functions) in @wickhamDataScienceImport2023
 -   [Ch. 11 Scripts, algorithms and functions](https://r.geocompx.org/algorithms) in @lovelaceGeocomputation2025
+    -   **Focus on:** sections 11.2 (scripts) and 11.4 (functions)
+    -   **Skip:** 11.3 (geometric algorithms)
 -   [Ch. 28 Quarto](https://r4ds.hadley.nz/quarto) in @wickhamDataScienceImport2023
 
 ### Optional readings
