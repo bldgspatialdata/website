@@ -13,3 +13,15 @@ Untitled*.md
 **/*.quarto_ipynb
 *_files/
 *_cache/
+
+# Temporary files created while Quarto is rendering
+# Keep the leading slashes so that files in _freeze/site_libs are still tracked.
+# To include a PDF or HTML file on purpose, use: git add -f path/to/file.pdf
+/site_libs/
+/*.html
+/*.pdf
+/*.typ
+/exercises/*.html
+/resources/*.html
+/slides/*.html
+/weeks/*.html
