@@ -4,7 +4,7 @@ order: 7
 date-modified: last-modified
 ---
 
-ℹ️ See [week {{< meta order >}}](/weeks/week_0{{< meta order >}}.qmd) for related slides and readings
+ℹ️ See [week 9](/weeks/week_09.qmd) for related slides and readings
 
 ## Setup
 
