@@ -329,3 +329,48 @@ $font-family-monospace: 'Fira Code', monospace  !default;
   height: auto;
   object-fit: contain;
 }
+
+// Slide layout fixes
+
+// slide-level: 4 makes Pandoc treat most headings as centered title slides.
+// Start those slides at the top, but keep heading-only slides centered.
+.reveal .slides section.title-slide.center:not(#title-slide):has(> :not(h1, h2, h3, h4, aside)) {
+  top: 0 !important;
+}
+
+// Wrap long lines of code and output instead of cutting them off
+.reveal pre.sourceCode code.sourceCode,
+.reveal .cell-output pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// Line wrapped code up with the start of the line, not the line number
+.reveal pre.numberSource code.sourceCode > span {
+  padding-left: 4em;
+  text-indent: -4em;
+
+  > a:first-child::before {
+    text-indent: 0;
+  }
+}
+
+// Use more of the slide before code or output needs its own scroll bar
+.reveal pre.sourceCode code.sourceCode,
+.reveal .output-location-slide .cell-output pre code {
+  max-height: 640px;
+}
+
+.reveal .cell-output pre code {
+  max-height: 470px;
+}
+
+// Leave room for two-digit list numbers
+.reveal ol {
+  padding-left: 1.5em;
+}
+
+// Keep the arrow on the same line as the text in nested lists
+.reveal ul ul li > p:first-of-type {
+  display: inline;
+}
