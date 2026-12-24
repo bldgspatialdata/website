@@ -1,3 +1,17 @@
+## Publishing the site
+
+Pushing to `main` publishes the site with GitHub Actions (`.github/workflows/publish.yml`). The workflow doesn't install R, so it uses the saved R output in `_freeze`. If that output is missing or out of date for any page with R code, publishing fails.
+
+After changing a page with R code:
+
+1. Render the page on your computer, e.g. `quarto render slides/functions.qmd`, or run `quarto render` for the full site.
+2. Commit the page together with all of the changes in `_freeze`, including any new image files.
+3. Push to `main`, then check the Actions tab on GitHub to make sure publishing worked.
+
+Quarto only notices changes to the page itself. If you change a data file or a script that a page uses, render that page directly to update its saved output.
+
+The workflow uses the latest release of Quarto, so your version doesn't need to match exactly. If a new release causes problems, set a specific version in the "Set up Quarto" step.
+
 # Required
 
 ### Course Info and Resource Pages
