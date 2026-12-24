@@ -15,6 +15,8 @@ number-sections: true
 
 Don't forget to connect RStudio to GitHub before working on the class exercises! Review the [instructions on how to connect RStudio and GitHub](course-prep) for more information.
 
+<!-- FIXME: GitHub Classroom shut down in August 2026. Update this heading and section for the replacement. -->
+
 ## Creating an exercise repository using GitHub classroom
 
 ### Creating the exercise from the GitHub Classroom link

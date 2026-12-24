@@ -133,7 +133,7 @@ I believe in the potential of data to build power, inform collective action, and
     -   GitHub
 -   Learning tools
     -   Course website
-    -   GitHub classroom
+    -   GitHub classroom <!-- FIXME: GitHub Classroom shut down in August 2026. Replace or remove this item. -->
     -   Discord
 :::
 :::::
