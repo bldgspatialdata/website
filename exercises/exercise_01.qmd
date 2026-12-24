@@ -28,7 +28,7 @@ You need the `{sf}`, `{tidyverse}`, and `{spData}` packages installed to complet
 install.packages(c("tidyverse", "sf", "spData"))
 ```
 
-After restarting make sure to load the `sf` and `tidyverse` library:
+After restarting make sure to load the `{sf}` and `{tidyverse}` packages:
 
 ```{r}
 #| eval: true
@@ -36,7 +36,7 @@ library(tidyverse)
 library(sf)
 ```
 
-### Datas
+### Data
 
 This exercise uses the `nc` North Carolina SIDS dataset that is included with the sf package. We can use the `sf::st_read()` function to load it from a shapefile:
 
@@ -53,7 +53,7 @@ There are periodic reminders in this assignment to remind you to **render, commi
 
 ### Coding basics
 
-*The exercises in this section are from [Ch. 3 Workflow: basics](https://r4ds.hadley.nz/workflow-basics.html) in R for Data Science (2e). If you have any trouble with the next couple exercises, please review the chapter before continuing to the next section.*
+*The exercises in this section are from [Ch. 2 Workflow: basics](https://r4ds.hadley.nz/workflow-basics.html) in R for Data Science (2e) ([CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/)). If you have any trouble with the next couple exercises, please review the chapter before continuing to the next section.*
 
 Why does this code not work? ____
 
@@ -92,7 +92,7 @@ Make sure to commit and push all changed files so that your Git pane is empty af
 
 ### Look up documentation
 
-`?` is an operator that you can use to pull up documentation on a function, dataset, or other topic in the Help tab pane of the [RStudio IDE](https://rstudio.github.io/cheatsheets/html/rstudio-ide.html). For example, running the code: `?sf::st_read` will pull up the documentation on a set of functions for read simple features or layers from a file or database.
+`?` is an operator that you can use to pull up documentation on a function, dataset, or other topic in the Help tab pane of the [RStudio IDE](https://rstudio.github.io/cheatsheets/html/rstudio-ide.html). For example, running the code: `?sf::st_read` will pull up the documentation on a set of functions for reading simple features or layers from a file or database.
 
 Use `?` to access the documentation on `sf::st_geometry()` then look for the "Value" heading that provides information about the value returned by the function.
 
@@ -101,7 +101,7 @@ What type of object does `sf::st_geometry()` return? \_\_\_\_
 What is one *other* function documented on the same page? \_\_\_\_
 
 ::: {.callout-tip collapse="false" appearance="default"}
-Review [Ch. 9 Workflow: getting help](https://r4ds.hadley.nz/workflow-help) in R for Data Science (2e) for more information about getting help when you struggle with a package, function, or project.
+Review [Ch. 8 Workflow: getting help](https://r4ds.hadley.nz/workflow-help) in R for Data Science (2e) for more information about getting help when you struggle with a package, function, or project.
 :::
 
 ### Explore `sf` and `sfc` objects
@@ -196,7 +196,7 @@ Once again, make sure to commit and push all changed files so that your Git pane
 
 Some packages come with data we can use as soon as the package is loaded.
 
-Load the `{spData}` packages using `library()` then make a plot of the `us_states` data:
+Load the `{spData}` package using `library()` then make a plot of the `us_states` data:
 
 ```{r}
 library(____)
