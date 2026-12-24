@@ -1,5 +1,6 @@
 library(tidyverse)
 library(osmdata)
+library(sf)
 
 # Get bounding box for UMBC
 bbox <- getbb("University of Maryland Baltimore County")
@@ -9,7 +10,7 @@ q <- opq(bbox)
 
 # Include amenity=bench in the query
 # https://wiki.openstreetmap.org/wiki/Tag:amenity=bench
-q <- q %>%
+q <- q |>
   add_osm_feature(
     key = "amenity",
     value = "bench"
@@ -22,8 +23,8 @@ benches <- q |>
 benches$osm_points
 
 # Get a citywide bounding box and add leisure=garden to query
-q <- opq(bbox = 'Baltimore, Maryland') %>%
-  add_osm_feature(key = 'leisure', value = 'garden')
+q <- opq(bbox = "Baltimore, Maryland") |>
+  add_osm_feature(key = "leisure", value = "garden")
 
 # Execute the query
 gardens <- q |>
@@ -59,7 +60,7 @@ baltimore_city <- filter(
 )
 
 # Query parks and gardens with the City spatial bbox
-q <- opq(sf::st_bbox(baltimore_city)) %>%
+q <- opq(sf::st_bbox(baltimore_city)) |>
   add_osm_features(
     features = list(
       "leisure" = "park",
@@ -75,7 +76,7 @@ open_space <- unique_osmdata(open_space)
 
 # Example
 q <- getbb("Baltimore city, Maryland") |>
-  opq() %>%
+  opq() |>
   add_osm_features(
     features = list(
       "leisure" = "park",
