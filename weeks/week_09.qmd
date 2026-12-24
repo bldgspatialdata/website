@@ -24,4 +24,6 @@ How do you understand a dataset? Descriptive statistics, tables, and interactive
 
 {{< include _readings_eda.qmd >}}
 
+🖥️ [Writing functions and pipelines](/slides/functions.qmd)
+
 {{< include /_includes/_week_slides.qmd >}}
