@@ -116,21 +116,25 @@ st_drop_geometry(us_states)
 ```{r}
 #| eval: false
 # bad: assigning a CRS that doesn't match the geometry
-st_crs(us_states) <- 3857
+st_crs(us_states) <- 5070
 
 # good: using st_transform to convert the geometry to a new CRS
-st_transform(us_states, crs = 3857)
+st_transform(us_states, crs = 5070)
 ```
 
 ------------------------------------------------------------------------
 
-Get the objects into the same CRS before we continue:
+Get the objects into the same CRS before we continue. We are going to measure these features, so use an equal-area CRS ([EPSG:5070](https://epsg.io/5070)):
 
 ```{r}
-us_states <- st_transform(us_states, crs = 3857)
+us_states <- st_transform(us_states, crs = 5070)
 
-us_highways <- st_transform(us_highways, crs = 3857)
+us_highways <- st_transform(us_highways, crs = 5070)
 ```
+
+::: notes
+Avoid Web Mercator (EPSG:3857) for measurements. It is designed for web maps and makes Maryland look about 65% larger than it is.
+:::
 
 ## Things to think about
 
@@ -149,7 +153,7 @@ Within a GIS desktop application, an **attribute** may be known as a **field**.
 When we talk about tidy data frames, an attribute is equivalent to a **variable** which is represented as a **column** in a data frame.
 
 ::: notes
-https://support.esri.com/en-us/gis-dictionary/attribute
+Quoted from the [Esri GIS Dictionary](https://support.esri.com/en-us/gis-dictionary/attribute)
 
 - \[data models\] Nonspatial information about a geographic feature in a GIS, usually stored in a table and linked to the feature by a unique identifier. For example, attributes of a river might include its name, length, and sediment load at a gauging station.
 - \[data models\] In raster datasets, information associated with each unique value of a raster cell.
@@ -160,7 +164,7 @@ https://support.esri.com/en-us/gis-dictionary/attribute
 
 **But!** Feature geometry is also stored as a column.
 
-A single `sfc` object (or list-column) can contain more than one feature (shapefiles can't do this BTW!) using MULTIPOINT, MULTILINESTRING, MULTIPOLYGON, or GEOMETRYCOLLECTION geometry types.
+A single `sfc` object (or list-column) can contain more than one feature, and a single feature can have more than one part using MULTIPOINT, MULTILINESTRING, MULTIPOLYGON, or GEOMETRYCOLLECTION geometry types. (Shapefiles support multipart features but not GEOMETRYCOLLECTION!)
 
 ------------------------------------------------------------------------
 
@@ -176,7 +180,7 @@ So (to recap) an *attribute* in GIS can also be called a...
 
 ## What types of attributes exist?
 
-Attributes are "properties of features ('things') that do not describe the feature's geometry".
+Attributes are "properties of features ('things') that do not describe the feature's geometry."
 
 Here are the attributes for `us_states`:
 
@@ -184,8 +188,8 @@ Here are the attributes for `us_states`:
 glimpse(st_drop_geometry(us_states))
 ```
 
-::: notes
-FIXME: Add missing source for quoted text on this slide
+::: footer
+Quoted from [Spatial Data Science, Ch. 5](https://r-spatial.org/book/05-Attributes.html) by Edzer Pebesma and Roger Bivand ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))
 :::
 
 ------------------------------------------------------------------------
@@ -195,12 +199,20 @@ Attributes can have:
 - **point support:** the value applies to every point *individually*, or
 - **block support:** the value is a summary for *all* points in the geometry
 
+::: footer
+Adapted from [Spatial Data Science, Ch. 5](https://r-spatial.org/book/05-Attributes.html) by Edzer Pebesma and Roger Bivand ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))
+:::
+
 ------------------------------------------------------------------------
 
 The relationship between attributes and geometry can be described as:
 
 - **constant:** the value is valid everywhere in or over the geometry
 - **aggregate:** the value is associated with the entire geometry
+
+::: footer
+Adapted from [Spatial Data Science, Ch. 5](https://r-spatial.org/book/05-Attributes.html) by Edzer Pebesma and Roger Bivand ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))
+:::
 
 ------------------------------------------------------------------------
 
@@ -231,7 +243,7 @@ glimpse(us_states)
 - ALAND or AWATER: Yes - this is an aggregate value - if the shape of the state changed, the land area would change
 - INTPTLAT or INTPTLON: Yes - this is a summary value - if the shape of the state changed, the interior latitude/longitude point would change
 
-Illustrates the point: "A typical property of such variables is that associated geometries come for instance from legislation, observation devices or analysis choices, but not intrinsically from the observed variable."
+Illustrates the point: "A typical property of such variables is that associated geometries come for instance from legislation, observation devices or analysis choices, but not intrinsically from the observed variable." (Quoted from [Spatial Data Science, Ch. 5](https://r-spatial.org/book/05-Attributes.html) by Edzer Pebesma and Roger Bivand ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)))
 :::
 
 ------------------------------------------------------------------------
@@ -241,9 +253,15 @@ Attributes can be:
 - extensive: corresponding to amounts, associated with a physical size (length, area, volume, counts of items)
 - intensive: correspond to an attribute for a feature that does not depend on feature geometry.
 
+::: footer
+Adapted from [Spatial Data Science, Ch. 5](https://r-spatial.org/book/05-Attributes.html) by Edzer Pebesma and Roger Bivand ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))
+:::
+
 ## What is an "attribute domain"?
 
 ::: notes
+Quoted from the [Esri GIS Dictionary](https://support.esri.com/en-us/gis-dictionary/attribute-domain)
+
 - \[data structures\] In a geodatabase, a mechanism for enforcing data integrity. Attribute domains define what values are allowed in a field in a feature class or nonspatial attribute table. If the features or nonspatial objects have been grouped into subtypes, different attribute domains can be assigned to each of the subtypes.
 :::
 
@@ -252,7 +270,7 @@ Attributes can be:
 When we do data analysis using `{dplyr}`, there are three types of functions we use most often:
 
 - Boolean operators or predicates
-- Window or vector functions
+- Vectorized functions (including window functions)
 - Summary or analysis functions
 
 There are similar groups of functions in `{sf}`:
@@ -279,6 +297,7 @@ st_is(us_states, "MULTIPOLYGON")
 
 - `st_intersects`
 - `st_disjoint`
+- `st_touches`
 - `st_contains`
 - `st_covers`
 - `st_is_within_distance`
@@ -379,14 +398,14 @@ us_states |>
 
 ------------------------------------------------------------------------
 
-This doesn't entirely work (yet):
+Using `.by` with a `sf` object doesn't work if you leave out the geometry:
 
 ```{r}
+#| error: true
 us_states |>
-  group_by(DIVISION) |>
   summarise(
-    n_states = n_distinct(NAME) # ,
-    # .by = DIVISION
+    n_states = n_distinct(NAME),
+    .by = DIVISION
   )
 ```
 
