@@ -8,7 +8,8 @@ project:
     - "!TODO.md"
     - "!CHANGELOG.md"
 
-freeze: auto
+execute:
+  freeze: auto
 
 csl: files/csl/chicago-author-date.csl
 
@@ -118,7 +119,7 @@ format:
     code-overflow: wrap
     # respect-user-color-scheme: true
     toc: true
-    highlight-style: a11y
+    syntax-highlighting: a11y
     df-print: tibble
     # embed-resources: true
     author-meta: "Eli Pousson and Harrison DeFord"
